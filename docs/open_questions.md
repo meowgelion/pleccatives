@@ -24,4 +24,8 @@ Things I'd like to know, roughly in order of how much I want to know them.
 
 11. **Faster storage.** Can thirds addition be done in fewer instructions than the current mask version, e.g. with a single carry trick? And is there a layout where the arms automorphisms are all one instruction?
 
+12. **The rotating Collatz map.** Are `+1 → |2 → |1 → −2 → −1 → +4 → +2` and the 31-step cycle through `+41` the only cycles? See [collatz](fun/collatz.md).
+
+13. **Mirror-breaking multiplications.** For each of the 8 associative tables with + as 1 that break the |/− mirror, what's the best "partial distributivity" you can get? Is there a natural multivalued product that distributes *and* breaks the mirror?
+
 If you solve one, open a PR or just tell me.

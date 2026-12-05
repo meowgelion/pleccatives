@@ -48,7 +48,10 @@ on any two rays, perfectly: they're just the number line. on all three, no ordin
 - **the only thing you can count is parity.** any associative "shadow" of integer pleccative addition only sees even/odd. over the reals it sees nothing.
 - **the arms is the tropical line.** it's literally the tropical line from tropical geometry. sizes forget into viro's triangle hyperfield. baker–bowler tracts fail on exactly one axiom: the unique negative.
 - **subtraction:** `|2 − |1 = |1` and `|1 − |2 = ±1` (both, provably no fair way to pick one).
-- **multiplication:** you can't have division and keep `(−)(−) = +`. the cyclic product `(−)(−) = |` keeps division and distributes over pleccative addition.
+- **multiplication:** a sign table distributes over pleccative addition exactly when it's a latin square. with + as 1, **cyclic is the only one** (`(−)(−) = |`), and it makes | and − mirror twins. to make them genuinely different you have to drop the 1 or drop distributivity. all 19 683 tables classified. → [multiplication_tables](docs/algebra/multiplication_tables.md)
+- **exponents and roots:** exponent laws force `2^(|n) = 2^(−n)` and then collapse to 1. in the cyclic world `√(−1) = |1`, and +1 has three cube roots. → [exponents_and_roots](docs/algebra/exponents_and_roots.md)
+- **collatz:** the obvious pleccative collatz is two copies of the ordinary one (proved). the "tripling turns the ray" version is new, with cycles of length 7 and 31. → [collatz](docs/fun/collatz.md)
+- **n signs:** same associator theorem, the polygon inequality instead of the triangle one. three is the last case where the multiplication is forced. two signs can never split evenly in b bits (that's why two's complement is lopsided), but three always can. → [n_signs_and_orders](docs/generalizations/n_signs_and_orders.md)
 - **matrices:** `2^(|1) = 1.05566 + 0.70278·p + 0.24156·p²` is correct, and it satisfies `a³+b³+c³−3abc = 1`. but matrix addition is pile addition, and no matrices can do pleccative addition. → [matrices](docs/algebra/matrices.md)
 - **the compendium's dynamics threshold `√(9+6√3)/4` is right.** it's the root of `256r⁴ − 288r² − 27`. → [checking_the_compendium](docs/checks/checking_the_compendium.md)
 
@@ -58,6 +61,8 @@ on any two rays, perfectly: they're just the number line. on all three, no ordin
 
 no bit layout lets a normal (associative) adder do pleccative addition. that's a theorem, so every encoding has to compare sizes. the best layout i found is **thirds**: in n bits, `0`, then `+1..+M`, `|1..|M`, `−1..−M` with `M = (2ⁿ−1)/3 = 0x55…55`. it fits 8/16/32/64/128 bits with zero waste, because 3 divides 2ⁿ − 1 for even n. the add/mul/rotate/divide algorithms are proved correct in lean, and the c library is tested exhaustively at 8 and 16 bits. thirds runs at about **1.2× plain integer addition**. the separate-flag idea runs at 2.2× to 18×. → [bits_and_bytes](docs/computing/bits_and_bytes.md)
 
+**every version of every operation, side by side: [variations](docs/variations.md).**
+
 ## layout
 
 ```
@@ -65,10 +70,14 @@ readme.md
 docs/
   basics/          the_arms, why_addition_breaks
   hyperaddition/   hyperaddition, bracket_game
-  algebra/         subtraction_and_multiplication, the_plane_and_sign_shadow, matrices
+  algebra/         subtraction_and_multiplication, multiplication_tables, exponents_and_roots,
+                   the_plane_and_sign_shadow, matrices
   hyperfields/     hyperfields_and_tropical
   computing/       bits_and_bytes
+  generalizations/ n_signs_and_orders
+  fun/             collatz
   checks/          checking_the_compendium
+  variations.md    every version of every operation in one table
   ideas.md         more math + fun things to build
   open_questions.md
 lean/              lean 4 proofs, core lean only (no mathlib)
@@ -89,8 +98,13 @@ lean/              lean 4 proofs, core lean only (no mathlib)
     tropical.lean         tropical line, hilbert distance, tropical pleccatives
     bracket_game.lean     three numbers on three rays, solved
     kim.lean              comparison with kim's three-sign hypernumbers
+    sign_tables.lean      all sign multiplications: distributive = latin, cyclic is unique
+    exponents.lean        exponent collapse, square and cube roots, powers
+    collatz.lean          pleccative collatz = ordinary collatz twice; the rotating one's cycles
+    order_and_n_signs.lean  no compatible order; which numbers of signs fit in bits
 c/                 plec.h (the library), test.c, bench.c, bench_results.txt, pyshim.c
-python/            arms.py (reference), check_*.py, bracket_game.py, make_figures.py
+python/            arms.py (reference), check_*.py, variations.py, collatz.py, n_signs.py,
+                   bracket_game.py, make_figures.py
 figures/
 ```
 
@@ -107,12 +121,13 @@ python3 check_all.py
 python3 check_hyperfields.py
 python3 check_matrices.py                   # needs mpmath
 python3 check_ideas.py
+python3 variations.py && python3 collatz.py && python3 n_signs.py
 cc -O2 -shared -fPIC -o ../c/libplecshim.so ../c/pyshim.c && python3 check_c_vs_python.py
 ```
 
 ## honesty section
 
 - lean proofs use integer sizes (so plain lean + `omega` can do it). real-number versions are the same algebra without the parity conditions, but those proofs are on paper only.
-- a few things are checked rather than proved: the 5/27 probability, the dynamics threshold (paper + sympy), tropical associativity beyond size 3, the bracket-game table, and everything in [ideas](docs/ideas.md) marked "checked".
+- a few things are checked rather than proved: the 5/27 probability, the n-sign results, the collatz cycle search, the dynamics threshold (paper + sympy), tropical associativity beyond size 3, the bracket-game table, and everything in [ideas](docs/ideas.md) marked "checked".
 - not new: unique inverses in monoids, the plane (it's golden's polysign / ℂ), the sign hyperfield, viro's triangle hyperfield, roots-of-unity filters, symmetrical components, higman's theorem. new-to-the-compendium, as far as i know: everything in "main results" except the dynamics number. i haven't done a real literature search.
 - couldn't reproduce the compendium's "147 failures out of 484 ordered pairs".

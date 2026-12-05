@@ -20,6 +20,14 @@ each idea is marked **[lean]** (proved), **[checked]** (numerically, `python/che
 
 **8. a commutative non-associative "ring".** the arms with cyclic multiplication has commutative, non-associative addition, associative multiplication, and distributivity **[lean: `mul_comb`]**. most "non-associative rings" in the literature have non-associative *multiplication*. this is the rarer flavour. which identities does it satisfy? it's diassociative and power-associative **[lean]**. what's its variety of identities **[open]**?
 
+**9. quasigroups and loops.** the possible sign multiplications that distribute are exactly the latin squares of order 3 **[lean: `dist_iff_latin`]**. so the general theory of quasigroups and loops is the natural home for "pleccative multiplication without a 1". with n signs, the distributive multiplications with a 1 are the loops of order n: 1, 1, 4, 56 for n = 2..5 **[checked]**. non-associative ones start at n = 5. there's a big existing literature to borrow from.
+
+**10. collatz-type maps with a phase.** the "tripling turns the ray" map ([collatz](fun/collatz.md)) is a collatz problem on ℤ × ℤ/3. it fits conway's framework of generalized collatz functions, and conway showed that framework contains undecidable problems **[known]**. finding all its cycles is a nice computational project **[open]**.
+
+**11. the polygon inequality.** with n signs, a pile can vanish iff the biggest total is at most the rest combined **[checked n ≤ 5]**. this is the same condition as "n sticks make a closed polygon", and it shows up in robotics (linkages) and in the moduli of polygons. random-polygon probability results transfer directly to "how likely is a random pile to vanish".
+
+**12. galois-style symmetry.** the 6 relabellings of the signs act on everything (addition, the hypersum, the tropical line). the cyclic product only keeps the rotations, plus the |/− swap as an automorphism. asking "which constructions are symmetric under which subgroup of S₃" sorts every variation in [variations](variations.md).
+
 ## fun stuff to build
 
 **a. three-way counters for distributed systems.** a "PN-counter" is a classic mergeable counter (one total for increments, one for decrements). a pile is the three-sign version: merging is adding totals, which is associative and commutative, so replicas can sync in any order. reading it gives Balance or the whole ball of possible outcomes. `plec_acc` in `c/plec.h` is already one.
