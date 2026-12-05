@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
+<rect width="840" height="430" fill="white"/>
+<line x1="220" y1="195" x2="364.0" y2="195.0" stroke="#999" stroke-width="2"/>
+<text x="383.2" y="201.0" font-size="22" text-anchor="middle" fill="#444">+</text>
+<line x1="220" y1="195" x2="148.0" y2="319.7" stroke="#999" stroke-width="2"/>
+<text x="138.4" y="342.3" font-size="22" text-anchor="middle" fill="#444">−</text>
+<line x1="220" y1="195" x2="148.0" y2="70.3" stroke="#999" stroke-width="2"/>
+<text x="138.4" y="59.7" font-size="22" text-anchor="middle" fill="#444">|</text>
+<line x1="244.0" y1="195.0" x2="340.0" y2="195.0" stroke="#7aa7d8" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+<circle cx="220.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="244.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="268.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="292.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="316.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="340.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="364.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="220.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="208.0" cy="215.8" r="2.5" fill="#bbb"/>
+<circle cx="196.0" cy="236.6" r="2.5" fill="#bbb"/>
+<circle cx="184.0" cy="257.4" r="2.5" fill="#bbb"/>
+<circle cx="172.0" cy="278.1" r="2.5" fill="#bbb"/>
+<circle cx="160.0" cy="298.9" r="2.5" fill="#bbb"/>
+<circle cx="148.0" cy="319.7" r="2.5" fill="#bbb"/>
+<circle cx="220.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="208.0" cy="174.2" r="2.5" fill="#bbb"/>
+<circle cx="196.0" cy="153.4" r="2.5" fill="#bbb"/>
+<circle cx="184.0" cy="132.6" r="2.5" fill="#bbb"/>
+<circle cx="172.0" cy="111.9" r="2.5" fill="#bbb"/>
+<circle cx="160.0" cy="91.1" r="2.5" fill="#bbb"/>
+<circle cx="148.0" cy="70.3" r="2.5" fill="#bbb"/>
+<text x="220" y="370" font-size="17" text-anchor="middle" fill="#222">totals + 7, − 4, | 2</text>
+<text x="220" y="392" font-size="14" text-anchor="middle" fill="#666">Balance +3, radius 2: one segment</text>
+<line x1="620" y1="195" x2="764.0" y2="195.0" stroke="#999" stroke-width="2"/>
+<text x="783.2" y="201.0" font-size="22" text-anchor="middle" fill="#444">+</text>
+<line x1="620" y1="195" x2="548.0" y2="319.7" stroke="#999" stroke-width="2"/>
+<text x="538.4" y="342.3" font-size="22" text-anchor="middle" fill="#444">−</text>
+<line x1="620" y1="195" x2="548.0" y2="70.3" stroke="#999" stroke-width="2"/>
+<text x="538.4" y="59.7" font-size="22" text-anchor="middle" fill="#444">|</text>
+<line x1="620.0" y1="195.0" x2="716.0" y2="195.0" stroke="#7aa7d8" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+<line x1="620.0" y1="195.0" x2="596.0" y2="236.6" stroke="#7aa7d8" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+<line x1="620.0" y1="195.0" x2="596.0" y2="153.4" stroke="#7aa7d8" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+<circle cx="620.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="644.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="668.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="692.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="716.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="740.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="764.0" cy="195.0" r="2.5" fill="#bbb"/>
+<circle cx="620.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="608.0" cy="215.8" r="2.5" fill="#bbb"/>
+<circle cx="596.0" cy="236.6" r="5.5" fill="#1d4f91"/>
+<circle cx="584.0" cy="257.4" r="2.5" fill="#bbb"/>
+<circle cx="572.0" cy="278.1" r="2.5" fill="#bbb"/>
+<circle cx="560.0" cy="298.9" r="2.5" fill="#bbb"/>
+<circle cx="548.0" cy="319.7" r="2.5" fill="#bbb"/>
+<circle cx="620.0" cy="195.0" r="5.5" fill="#1d4f91"/>
+<circle cx="608.0" cy="174.2" r="2.5" fill="#bbb"/>
+<circle cx="596.0" cy="153.4" r="5.5" fill="#1d4f91"/>
+<circle cx="584.0" cy="132.6" r="2.5" fill="#bbb"/>
+<circle cx="572.0" cy="111.9" r="2.5" fill="#bbb"/>
+<circle cx="560.0" cy="91.1" r="2.5" fill="#bbb"/>
+<circle cx="548.0" cy="70.3" r="2.5" fill="#bbb"/>
+<text x="620" y="370" font-size="17" text-anchor="middle" fill="#222">totals + 5, − 4, | 3</text>
+<text x="620" y="392" font-size="14" text-anchor="middle" fill="#666">Balance +1, radius 3: spills through 0</text>
+<text x="420" y="420" font-size="15" text-anchor="middle" fill="#444">blue band = hypersum over the reals,  dark dots = over the integers</text>
+</svg>
