@@ -5,3 +5,6 @@ c/test
 c/bench
 c/*.so
 c/test_*
+paper/*.aux
+paper/*.log
+paper/*.out

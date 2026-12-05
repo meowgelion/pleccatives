@@ -50,7 +50,7 @@ on any two rays, perfectly: they're just the number line. on all three, no ordin
 - **subtraction:** `|2 − |1 = |1` and `|1 − |2 = ±1` (both, provably no fair way to pick one).
 - **multiplication:** a sign table distributes over pleccative addition exactly when it's a latin square. with + as 1, **cyclic is the only one** (`(−)(−) = |`), and it makes | and − mirror twins. to make them genuinely different you have to drop the 1 or drop distributivity. all 19 683 tables classified. → [multiplication_tables](docs/algebra/multiplication_tables.md)
 - **exponents and roots:** exponent laws force `2^(|n) = 2^(−n)` and then collapse to 1. in the cyclic world `√(−1) = |1`, and +1 has three cube roots. → [exponents_and_roots](docs/algebra/exponents_and_roots.md)
-- **n signs:** same associator theorem, the polygon inequality instead of the triangle one. three is the last case where the multiplication is forced. two signs can never split evenly in b bits (that's why two's complement is lopsided), but three always can. → [n_signs_and_orders](docs/generalizations/n_signs_and_orders.md)
+- **n signs:** same associator theorem, the polygon inequality instead of the triangle one. three is the last case where the multiplication is forced. for five signs there are 6 multiplications, and the only commutative one is the cyclic group. **n signs fit b bits exactly iff the order of 2 mod n divides b** (proved for 3, 5, 7, 15, 17), so two signs never fit (that's why two's complement is lopsided) and three always do. → [n_signs_and_orders](docs/generalizations/n_signs_and_orders.md)
 - **matrices:** `2^(|1) = 1.05566 + 0.70278·p + 0.24156·p²` is correct, and it satisfies `a³+b³+c³−3abc = 1`. but matrix addition is pile addition, and no matrices can do pleccative addition. → [matrices](docs/algebra/matrices.md)
 - **the compendium's dynamics threshold `√(9+6√3)/4` is right.** it's the root of `256r⁴ − 288r² − 27`. → [checking_the_compendium](docs/checks/checking_the_compendium.md)
 
@@ -66,6 +66,7 @@ no bit layout lets a normal (associative) adder do pleccative addition. that's a
 
 ```
 readme.md
+paper/             pleccative.tex + pleccative.pdf: a 6-page paper version (upload the folder to overleaf)
 docs/
   basics/          the_arms, why_addition_breaks
   hyperaddition/   hyperaddition, bracket_game
@@ -99,10 +100,11 @@ lean/              lean 4 proofs, core lean only (no mathlib)
     sign_tables.lean      all sign multiplications: distributive = latin, cyclic is unique
     exponents.lean        exponent collapse, square and cube roots, powers
     order_and_n_signs.lean  no compatible order; which numbers of signs fit in bits
+    bit_widths.lean       n signs fit b bits ⟺ order of 2 mod n divides b (n = 3, 5, 7, 15, 17)
 c/                 plec.h (the library), test.c, bench.c, bench_results.txt, pyshim.c
 python/            arms.py (reference), check_*.py (incl. check_pari.py), variations.py,
-                   n_signs.py, bracket_game.py, make_figures.py
-gap/               checks.g: independent cross-checks in gap (with the LOOPS package)
+                   n_signs.py, n_sign_encoding.py, bracket_game.py, make_figures.py
+gap/               checks.g (cross-checks), five_signs.g (the 6 five-sign multiplications)
 figures/
 ```
 
@@ -123,7 +125,11 @@ python3 variations.py && python3 n_signs.py
 cc -O2 -shared -fPIC -o ../c/libplecshim.so ../c/pyshim.c && python3 check_c_vs_python.py
 pip install cypari2 && python3 check_pari.py   # pari/gp cross-checks
 
-cd gap && gap -q checks.g                      # gap cross-checks (needs gap 4.12+)
+python3 n_sign_encoding.py
+
+cd gap && gap -q checks.g && gap -q five_signs.g   # gap cross-checks (needs gap 4.12+)
+
+cd paper && pdflatex pleccative.tex               # or upload paper/ to overleaf
 ```
 
 ## honesty section

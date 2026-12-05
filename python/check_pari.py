@@ -55,4 +55,10 @@ for n, o in fits.items():
     for b in (8, 16, 32, 64, 128):
         assert ((2**b - 1) % n == 0) == (b % o == 0)
 ok("n signs fit b bits exactly ⟺ the order of 2 mod n divides b")
+# --- which primes are "neutral currents" of a two-ray pile: p = a² − ab + b²
+reps = {int(p) for p in q("primes([2,400])") if any(a*a - a*b + b*b == int(p) for a in range(40) for b in range(40))}
+want = {int(p) for p in q("primes([2,400])") if int(p) == 3 or int(p) % 3 == 1}
+assert reps == want
+assert all(int(q(f"#idealfactor(nf, {p})[,1]")) == (2 if p % 3 == 1 else 1) for p in [int(t) for t in q("primes([2,400])")] if p != 3)
+ok("a prime is a² − ab + b² (the plane norm of a pile on two rays) ⟺ p = 3 or p ≡ 1 mod 3")
 print("\nall good.")
