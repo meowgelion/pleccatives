@@ -1,0 +1,47 @@
+# gcc -O3 -march=native,  Intel(R) Xeon(R) Processor @ 2.30GHz
+mixed (1/3 each sign)
+  int32     0.507 ns/add  ( 1.0x int32)
+  thirds    0.597 ns/add  ( 1.2x int32)
+  tag       0.564 ns/add  ( 1.1x int32)
+  idea1     9.993 ns/add  (19.7x int32)
+  idea3     8.998 ns/add  (17.8x int32)
+mostly ordinary (5% plec)
+  int32     0.497 ns/add  ( 1.0x int32)
+  thirds    0.586 ns/add  ( 1.2x int32)
+  tag       0.554 ns/add  ( 1.1x int32)
+  idea1     2.763 ns/add  ( 5.6x int32)
+  idea3     2.351 ns/add  ( 4.7x int32)
+ordinary only
+  int32     0.512 ns/add  ( 1.0x int32)
+  thirds    0.594 ns/add  ( 1.2x int32)
+  tag       0.578 ns/add  ( 1.1x int32)
+  idea1     1.248 ns/add  ( 2.4x int32)
+  idea3     1.122 ns/add  ( 2.2x int32)
+summing 1M mixed numbers
+  fold (left to right)       5.853 ns/number
+  accumulator (128-bit)      1.409 ns/number
+  accumulator (64-bit)       1.089 ns/number
+
+# gcc -O2
+mixed (1/3 each sign)
+  int32     0.590 ns/add  ( 1.0x int32)
+  thirds    3.669 ns/add  ( 6.2x int32)
+  tag       8.149 ns/add  (13.8x int32)
+  idea1    10.998 ns/add  (18.6x int32)
+  idea3     9.419 ns/add  (16.0x int32)
+mostly ordinary (5% plec)
+  int32     0.431 ns/add  ( 1.0x int32)
+  thirds    3.762 ns/add  ( 8.7x int32)
+  tag       8.385 ns/add  (19.5x int32)
+  idea1     4.467 ns/add  (10.4x int32)
+  idea3     2.912 ns/add  ( 6.8x int32)
+ordinary only
+  int32     0.627 ns/add  ( 1.0x int32)
+  thirds    6.662 ns/add  (10.6x int32)
+  tag      10.646 ns/add  (17.0x int32)
+  idea1     2.622 ns/add  ( 4.2x int32)
+  idea3     1.261 ns/add  ( 2.0x int32)
+summing 1M mixed numbers
+  fold (left to right)       5.905 ns/number
+  accumulator (128-bit)      1.309 ns/number
+  accumulator (64-bit)       1.042 ns/number
