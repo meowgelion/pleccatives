@@ -1,5 +1,5 @@
 name = "pleccative"
-defaultTargets = ["Pleccative"]
+defaultTargets = ["pleccative"]
 
 [[lean_lib]]
-name = "Pleccative"
+name = "pleccative"

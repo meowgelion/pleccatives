@@ -1,3 +1,7 @@
 lean/.lake/
 __pycache__/
 *.pyc
+c/test
+c/bench
+c/*.so
+c/test_*
