@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% the third sign
+\newcommand{\pl}{\mathbin{|}}
+\newcommand{\plec}[1]{{\mid}#1}
+\newcommand{\comb}{\odot}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+% verification tags
+\newcommand{\lean}[1]{\hfill{\footnotesize\textcolor{black!55}{[Lean: \texttt{#1}]}}}
+\newcommand{\checked}[1]{\hfill{\footnotesize\textcolor{black!55}{[checked: \texttt{#1}]}}}
+
+\title{Pleccative Numbers: Associativity, Hyperaddition,\\ Multiplication and Storage}
+\author{the pleccative repo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study numbers with a third sign, the \emph{pleccative} sign $\pl$, alongside $+$ and $-$. Under the natural addition rule (``same sign adds, different signs cancel''), we determine exactly when associativity fails. We prove that no associative addition can keep pairwise cancellation, and that the only associative invariant of integer pleccative addition is parity. We introduce \emph{hyperaddition}: the set of all values a collection can cancel down to. It is order-free and is a ball in the tripod metric, centred at the ``Balance'' answer, with radius equal to the smallest sign total. We show that the sign tables that distribute over pleccative addition are exactly the Latin squares, so the cyclic product is forced once $+$ acts as $1$. We also connect the construction to the triangle hyperfield, Baker--Bowler tracts and the tropical line, and give a storage format that fits every standard word size. Every theorem is marked with the Lean~4 statement that proves it (integer sizes) or with the script that checks it.
+\end{abstract}
+
+\section{The rules}
+
+A pleccative number is $0$ or a pair (sign, size) with sign in $\{+,-,\pl\}$ and size $>0$; we write $+a$, $-a$, $\plec{a}$. Geometrically this is a \emph{tripod}: three rays glued at one zero. Sizes are taken in $\N$ (for the formal proofs) or in $\R_{\ge 0}$.
+
+\begin{definition}[Arms addition]
+$s a \comb s b = s(a+b)$. For $s\ne t$, $s a\comb t b$ is $s(a-b)$ if $a>b$, $t(b-a)$ if $b>a$, and $0$ if $a=b$. Zero is neutral.
+\end{definition}
+
+For example $\plec{5}\comb 4=\plec{1}$, $\plec{4}\comb 5 = 1$, $\plec4\comb(-4)=0$. The rule never mentions which signs are involved, so every permutation of $\{+,-,\pl\}$ is an automorphism \lean{map\_comb}.
+
+\section{Exactly when brackets matter}
+
+\begin{proposition}
+$\comb$ is commutative with identity $0$, and every element has two opposites: $+1\comb(-1)=0=+1\comb\plec1$. \lean{comb\_comm, two\_inverses}
+For $s\ne t$ the map $s a\mapsto a$, $t a\mapsto -a$ is an isomorphism from the two rays $s\cup t$ onto $(\Z,+)$. In particular $\comb$ is diassociative. \lean{line\_comb, line\_inj, assoc\_on\_two}
+\end{proposition}
+
+\begin{theorem}[Associator]\label{thm:assoc}
+$(x\comb y)\comb z\neq x\comb(y\comb z)$ if and only if $x,y,z$ are nonzero, lie on three different rays, and $|y|<|x|+|z|$. \lean{assoc\_iff}
+For $x=+a$, $y=-b$, $z=\plec c$ the two bracketings lie at tripod distance
+\[2\min(a,\,b,\,c,\,a+c-b)_+ .\]
+\lean{associator\_defect}
+\end{theorem}
+
+Intuitively, the middle term fights whichever neighbour it meets first; only if it beats both outright does the order not matter. With uniformly random signs and sizes uniform on $[0,1]$, brackets matter with probability $\tfrac{3!}{27}\cdot\tfrac56=\tfrac{5}{27}$. \checked{check\_all.py}
+
+\section{Why no fix is associative}
+
+\begin{theorem}[No-go]
+There is no associative operation on the tripod with identity $0$ in which $+1$ cancels both $-1$ and $\plec1$. \lean{no\_assoc\_addition}
+\end{theorem}
+\begin{proof}
+In a monoid, $qp=1=pn$ gives $q=q(pn)=(qp)n=n$, so $\plec1=-1$.
+\end{proof}
+
+\begin{theorem}[Envelope]\label{thm:envelope}
+Let $f$ map the integer arms to any monoid with $f(x\comb y)=f(x)f(y)$ and $f(0)=1$. Then $f(x)$ depends only on $|x|\bmod 2$, and $f(+1)^2=1$. Conversely, $x\mapsto |x|\bmod 2$ is a homomorphism to $\Z/2$. \lean{envelope, mag\_comb\_parity}
+\end{theorem}
+
+For sizes in an ordered abelian group $G$ the same argument gives the universal associative quotient $G/2G$. That is $\Z/2$ for $\Z$, and trivial for $\R$, $\Q$ or $\Z[\tfrac12]$. In particular every exponential $E(x\comb y)=E(x)E(y)$ on the real arms is constant (Section~\ref{sec:exp}). The same argument, used only on sizes $\le 1$, shows that no injective encoding turns $\comb$ into an associative machine operation (Section~\ref{sec:storage}).
+
+\begin{proposition}
+Three cyclic signs cannot contain an honest minus. If $w^3=1\neq w$ and $m\in\{1,w,w^2\}$ satisfies $m^2=1$, then $m=1$. \lean{minus\_collapses}
+\end{proposition}
+
+\section{Hyperaddition}
+
+Put a finite list on a \emph{pile} with sign totals $(P,N,Q)$. One $\comb$-step removes an equal amount from two different rays.
+
+\begin{definition}
+The \emph{hypersum} of a pile is the set of numbers it can be reduced to by removing amounts $(u,u,0)$, $(v,0,v)$, $(0,w,w)$ with $u,v,w\ge 0$, until at most one ray is nonzero. It depends only on the totals.
+\end{definition}
+
+\begin{theorem}[Triangle test]
+$s r$ lies in the hypersum iff, after subtracting $r$ from ray $s$, the three totals satisfy the triangle inequalities (over $\Z$, also with even sum). In particular a pile can cancel to $0$ iff $(P,N,Q)$ is a (possibly degenerate) triangle. \lean{hyper\_pos\_iff, zero\_in\_hyper\_iff}
+\end{theorem}
+
+\begin{theorem}[The ball]\label{thm:ball}
+Order the totals $L\ge M\ge S$ on rays $\ell,m,s$ and let $B=\ell(L-M)$ (the \emph{Balance} value). In the tripod metric (difference of sizes on one ray, sum across rays) the hypersum is the closed ball of radius $S$ about $B$. Over $\Z$ it is the set of points at distance $\equiv S \pmod 2$. \lean{hyper\_ball}
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{hypersum_balls.pdf}
+\caption{Hypersums of two piles. Left: one sign dominates ($L\ge M+S$). Right: the totals form a triangle and the ball passes through $0$.}
+\end{figure}
+
+\begin{theorem}[Bracketings]
+Every bracketing of every ordering of a list evaluates into the hypersum of its totals. Conversely, every point of the hypersum is the value of some bracketing of the list after it has been split into unit pieces. \lean{sound, complete}
+\end{theorem}
+
+The hypersum of two numbers is a single number \lean{two\_rays\_single}, so no binary hyperoperation iterates to it. Hyperaddition is genuinely $n$-ary. The three-input rules of the compendium are points of the ball. \emph{Tug} is the near edge \lean{tug\_in\_hyper}, \emph{Coalition} is the far tip on the middle ray \lean{coalition\_in\_hyper}, and \emph{Balance} is the centre. Over $\Z$, Balance is attainable iff $S$ is even \lean{balance\_iff}.
+
+\begin{theorem}[Balance is the fair combination]
+Let $f$ be a rule on piles that is invariant under adding $(t,t,t)$ and agrees with $\comb$ whenever a total is $0$. Then $f$ is Balance. \lean{balance\_unique}
+\end{theorem}
+
+For three numbers on three rays with sizes $a\le b\le c$, the three bracketings give $\gamma(c-b+a)$ together with either $\gamma(c-a-b)$ (if $c\ge a+b$) or $\alpha(a+b-c),\beta(a+b-c)$. These are the edges of the ball. \lean{three\_brackets}
+
+\section{Subtraction}
+
+Define $x\ominus y$ as the set of $z$ with $y\comb z=x$.
+
+\begin{theorem}
+$\plec2\ominus\plec1=\{\plec1\}$ and $\plec1\ominus\plec2=\{+1,-1\}$. \lean{plec2\_sub\_plec1, plec1\_sub\_plec2}
+No single-valued subtraction that always returns a solution can commute with the swap $+\leftrightarrow-$. \lean{no\_fair\_subtraction}
+\end{theorem}
+
+In general $x\ominus y$ has two elements exactly when $x=0$ or $x$ lies on $y$'s ray with $|x|<|y|$. \checked{test.c (exhaustive, 8 bits)}
+
+\section{Multiplication}
+
+A \emph{sign table} $m:\{+,-,\pl\}^2\to\{+,-,\pl\}$ gives $x\cdot y = m(\operatorname{sgn}x,\operatorname{sgn}y)\,|x||y|$.
+
+\begin{theorem}[Distributive tables]
+$m$ distributes over $\comb$ on both sides iff every row and column of $m$ is a permutation, i.e.\ $m$ is a Latin square. There are $12$ such tables. \lean{dist\_iff\_latin}
+If moreover $+$ is an identity, $m$ is the cyclic table ($\plec{}\cdot\plec{}=-$, $-\cdot-=\pl$, $-\cdot\pl=+$). \lean{cyclic\_unique}
+\end{theorem}
+
+The cyclic table is $\Z/3$. Its only nontrivial automorphism swaps $-$ and $\pl$ (GAP), so in that system pleccative and negative are mirror twins. Of the $81$ tables with $+$ as identity, $11$ are associative and $8$ of those break the mirror, but none of them distribute \lean{counts}. To separate $\pl$ from $-$ one must therefore drop the identity or drop distributivity. Associativity alone is no obstacle: the absorbing table is associative \lean{named\_tables}.
+
+\begin{remark}[$n$ signs]
+For $n$ signs, distributive tables with an identity are loops of order $n$: $1,1,4,56$ for $n=2,\dots,5$. For $n=5$ these form $6$ isomorphism classes. Exactly one is commutative, the cyclic group, so commutativity forces associativity; one non-associative class is power-associative. \checked{gap/five\_signs.g}
+\end{remark}
+
+\section{Exponents, roots and matrices}\label{sec:exp}
+
+\begin{theorem}[Exponent collapse]
+If $E(x\comb y)=E(x)E(y)$ in any monoid, then $E(\plec n)=E(-n)=E(+n)$ and $E(+n)^2=1$. \lean{exp\_collapse}
+\end{theorem}
+
+\begin{proposition}[Roots, cyclic product]
+Squaring permutes the signs: the unique square roots of $-1$, $\plec1$ and $+1$ are $\plec1$, $-1$ and $+1$. The cube roots of $+1$ are exactly $+1,\plec1,-1$. \lean{square\_root, cube\_roots}
+\end{proposition}
+
+\paragraph{The circulant model.} Let $p$ be the $3\times 3$ cyclic permutation matrix. Triples $a+bp+cp^2$ (a pile with cyclic multiplication) form the group ring $\Q[C_3]\cong \Q\times\Q(\omega)$ via $p\mapsto 1$ (\emph{mass}) and $p\mapsto\omega$ (\emph{plane}) \lean{to\_mat\_mul, mass\_mul, plane\_mul, mass\_plane\_inj}. Moreover
+\[\det(a+bp+cp^2)=a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)\]
+is multiplicative. \lean{det\_eq, det\_mul}
+Consequently
+\[2^{\plec1}:=\exp(\ln 2\,p)=1.05566\,+\,0.70278\,p\,+\,0.24156\,p^2,\]
+with mass $2$, plane image $2^\omega$, and determinant $1$. Its mirror is $2^{p^2}$, which is not $\tfrac12$. Logarithms are defined modulo $\tfrac{2\pi}{\sqrt3}(p-p^2)$, and $\plec1=\exp\!\big(\tfrac{2\pi}{3\sqrt3}(p-p^2)\big)$. \checked{check\_matrices.py, check\_pari.py}
+Matrix addition is associative, so no map can carry $\comb$ into it \lean{no\_additive\_embedding}, while multiplication embeds \lean{embed\_mul}. Iterating $z\mapsto z^2+c$ splits into the real and complex Mandelbrot iterations \lean{mass\_iter, plane\_iter}.
+
+\section{Hyperfields, tracts and tropical geometry}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Triangle hyperfield.} $|x\comb y|$ always lies in Viro's triangle sum $|x|\boxplus|y|$ \cite{viro}, and sizes multiply. \lean{size\_in\_triangle}
+\item \textbf{Tracts.} With $G=\Z/3\times\R_{>0}$ and null set the piles that can vanish, all of Baker--Bowler's tract axioms \cite{bb} hold except the existence of a \emph{unique} $\epsilon$ with $1+\epsilon$ null, since both $-1$ and $\plec1$ work. \lean{two\_epsilons, null\_add}
+\item \textbf{Comparison.} In Kim's three-sign hypernumbers \cite{kim}, $\Lambda$ absorbs $\pm$ and the associator defect for $(+a,-b,\Lambda c)$ is $2\min(a,b)$; our defect is that of Theorem~\ref{thm:assoc}. \lean{kim\_brackets}
+\item \textbf{Tropical line.} In $\Z^3/\Z(1,1,1)$ the points whose minimum coordinate is attained at least twice are exactly the classes of $k e_i$, $k\ge0$, i.e.\ the arms. A pile with sorted totals $L\ge M\ge S$ lies at Hilbert distance $M-S$ from it, and Balance is a nearest point. \lean{tline\_iff, hilbert\_to\_arms}
+\item \textbf{Tropical pleccatives.} The rule ``larger size wins; a tie between different rays yields the two tied values or anything smaller on any ray'' is an associative hyperoperation. \lean{tropical\_assoc\_upto3} (sizes $\le 3$; Python to $7$; general argument in the repo).
+\end{itemize}
+
+\section{Storage}\label{sec:storage}
+
+\begin{theorem}
+If $f$ maps the arms into a monoid and respects $\comb$ on sizes $\le 1$, then $f(+2)=f(0)$. In particular no injective encoding into $n$-bit words makes wraparound addition compute $\comb$. \lean{no\_twos\_complement, no\_wraparound\_code}
+\end{theorem}
+
+\paragraph{Thirds encoding.} For $b$ even, $M=(2^b-1)/3=\texttt{0x55\dots5}$. Code $0$ is zero, $1..M$ is $+$, $M{+}1..2M$ is $\pl$, and $2M{+}1..3M$ is $-$. Every code is valid, with one zero and equal ranges. Addition works directly on codes (same block: $x+|y|$; different blocks: the larger code minus the smaller size), multiplication by $\plec1$ is $c\mapsto c+M$ cyclically, and the product and division with remainder are block-wise. \lean{add\_spec, add\_bl\_eq, rot\_spec, mulc\_spec, div\_mod}
+A C implementation for $8$--$128$ bits passes exhaustive tests at $8$ and $16$ bits ($5.3\times10^9$ checks). Being branch-free, it vectorizes and runs at about $1.2\times$ the cost of a plain integer addition.
+
+\begin{theorem}[Which sign counts fit]
+$n$ signs fill $b$ bits exactly iff $n\mid 2^b-1$, iff the order of $2$ modulo $n$ divides $b$. Hence $3$ signs fit iff $b$ is even, $5$ or $15$ iff $4\mid b$, $17$ iff $8\mid b$, $7$ iff $3\mid b$, and $2$ never. \lean{pow\_mod\_period, fits3, fits5, fits7, fits15, fits17, two\_never\_fits}
+\end{theorem}
+
+The case $n=2$ is the familiar fact that signed integers cannot sit symmetrically around a single zero.
+
+\section{Collatz}
+
+With $x\mapsto x/2$ for even sizes and $x\mapsto 3x\comb(+1)$ otherwise (where $3x$ keeps the ray), the rays $\pm$ carry ordinary Collatz on $\Z$, and the $\pl$ ray is conjugate to the $-$ ray. \lean{line\_coll, coll\_swap}
+The variant in which odd steps multiply by $\plec3$ (so the ray turns) is new. Its cycles $+1\to\plec2\to\plec1\to-2\to-1\to+4\to+2$ and a $31$-cycle through $+41$ are verified \lean{collatz.lean}, and every start of size $\le 10^6$ on every ray reaches one of them \checked{collatz.py}. Its variants are relabellings of it \lean{coll\_r\_mirror, coll\_r\_rotate}. Conway showed that generalized Collatz problems can be undecidable \cite{conway}.
+
+\section{Verification}
+
+All Lean statements are in core Lean~4 (no Mathlib) with integer sizes. They use only the standard axioms and contain no \texttt{sorry}. Statements marked ``checked'' are verified by brute force or high-precision numerics (Python), and the group- and number-theoretic counts are reproduced independently in GAP (with the LOOPS package) and PARI/GP. The real-number versions of the hyperaddition results follow from the same linear algebra without the parity conditions; those proofs are on paper only.
+
+\begin{thebibliography}{9}
+\bibitem{bb} M.~Baker, N.~Bowler, \emph{Matroids over partial hyperstructures}, Adv.\ Math.\ (2019); arXiv:1709.09707.
+\bibitem{conway} J.~H.~Conway, \emph{Unpredictable iterations}, Proc.\ Number Theory Conf., Boulder (1972).
+\bibitem{kim} J.~Kim, \emph{Three-sign cancellation hypernumber systems and associator curvature}, arXiv:2602.21207 (2026).
+\bibitem{viro} O.~Viro, \emph{Hyperfields for tropical geometry I}, arXiv:1006.3034 (2010).
+\end{thebibliography}
+
+\end{document}

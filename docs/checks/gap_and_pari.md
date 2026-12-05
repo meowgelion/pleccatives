@@ -21,6 +21,8 @@ gap -q gap/checks.g          # about 7 seconds
 | all 6 relabellings are symmetries of pleccative addition | `map_comb` |
 | associator theorem, sizes ≤ 4 | `assoc_iff` |
 
+and [`gap/five_signs.g`](../../gap/five_signs.g) goes through all 56 five-sign multiplications. it finds 6 classes and works out what each one satisfies (table in [n_signs_and_orders](../generalizations/n_signs_and_orders.md)): only the cyclic one is commutative, and one non-associative class still has well-defined powers.
+
 ## pari/gp: [`python/check_pari.py`](../../python/check_pari.py)
 
 ```
@@ -36,7 +38,8 @@ pip install cypari2 && python3 python/check_pari.py
 | a³+b³+c³−3abc = (a+b+c)(a²+b²+c²−ab−bc−ca) | `det_eq` |
 | dynamics threshold: the resultant and pari's `algdep` both give 256r⁴ − 288r² − 27 | [checking_the_compendium](checking_the_compendium.md) |
 | 2^ω, ω^ω, the matrix coefficients of 2^(\|1), and det = 1, to 50 digits | `python/check_matrices.py` |
-| n signs fit b bits exactly ⟺ the order of 2 mod n divides b | new, see below |
+| n signs fit b bits exactly ⟺ the order of 2 mod n divides b | now proved for 3, 5, 7, 15, 17 in `bit_widths.lean` |
+| a prime is `a² − ab + b²` (the plane norm of a pile on two rays) ⟺ p = 3 or p ≡ 1 mod 3 | new |
 
 ### the bit-width rule, explained
 

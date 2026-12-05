@@ -32,7 +32,16 @@ make the odd step multiply by `|3` instead of `3`, so the ray rotates `+ → | �
 +41 → |122 → |61 → −182 → −91 → +274 → +137 → |410 → … → +82 → +41   (31 steps)
 ```
 
-both cycles are checked by the lean kernel. every start up to size 100 000 on every ray falls into one of those two (longest trip: 497 steps), and nothing ran off past 10¹⁵. this is a collatz-type map on "ℤ with a mod-3 phase". as far as i know nobody has catalogued it. **open:** are those the only two cycles? does every orbit end in one? the usual heuristic (on average each odd step is followed by about two halvings, so ×3/4) says orbits should shrink, same as regular collatz. and conway proved that general collatz-type problems can be undecidable, so "it's hard" is the expected answer.
+both cycles are checked by the lean kernel. every start up to size **1 000 000** on every ray falls into one of those two, and nothing ran off past 10¹⁵ (`python3 collatz.py 1000000`, about a minute). this is a collatz-type map on "ℤ with a mod-3 phase". as far as i know nobody has catalogued it. **open:** are those the only two cycles? does every orbit end in one? the usual heuristic (on average each odd step is followed by about two halvings, so ×3/4) says orbits should shrink, same as regular collatz. and conway proved that general collatz-type problems can be undecidable, so "it's hard" is the expected answer.
+
+### all the rotating variants are one map
+
+rotating the other way (×(−3)), adding `|1` instead of `+1`, or adding `−1`: each of these is the same map with the signs relabelled, so they all have the same two cycles, relabelled.
+
+- ×(−3) is the **mirror image** of ×|3. swapping | and − turns one into the other (`coll_r_mirror`).
+- `+ |1` is a **rotation**. multiplying every sign by `|` turns `+1` into `|1` and commutes with ×|3 (`coll_r_rotate`).
+
+the search agrees: every variant shows exactly a 7-cycle and a 31-cycle, relabelled.
 
 ## what pleccatives *can* do for collatz
 

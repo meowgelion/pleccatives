@@ -88,4 +88,61 @@ example : (List.range 8).map (fun n => iter_n coll_rot n (plus 1)) =
 /-- and its long one: 31 steps from +41 back to +41 -/
 example : iter_n coll_rot 31 (plus 41) = plus 41 := by decide
 
+/-! ### the rotating family: all its variants are relabellings of one map -/
+
+/-- x/2 if even, else k·x + u (k can turn the ray) -/
+def coll_r (k u x : arms) : arms := if x.mag % 2 = 0 then halve x else arms.mul k x ⊙ u
+
+example : coll_rot = coll_r (plec 3) (plus 1) := rfl
+
+/-- multiplying everything by a fixed sign s (a rotation) commutes with the map -/
+theorem coll_r_rotate (s : sign) (k u x : arms) :
+    map (fun t => s * t) (coll_r k u x) = coll_r k (map (fun t => s * t) u) (map (fun t => s * t) x) := by
+  have inj : ∀ a b, s * a = s * b → a = b := fun a b h => sign.mul_left_cancel h
+  unfold coll_r
+  rw [mag_map]
+  split
+  · exact map_halve _ x
+  · rw [map_comb _ inj]
+    congr 1
+    rw [← of_sgn_mag x]; generalize x.sgn = t; generalize x.mag = n
+    rw [← of_sgn_mag k]; generalize k.sgn = a; generalize k.mag = m
+    by_cases hm : m = 0
+    · subst hm; simp [arms.mul, map]
+    by_cases hn : n = 0
+    · subst hn; simp [arms.mul, map]
+    rw [map_of, code.mul_of_of _ _ _ _ (Nat.pos_of_ne_zero hm) (Nat.pos_of_ne_zero hn), map_of,
+      code.mul_of_of _ _ _ _ (Nat.pos_of_ne_zero hm) (Nat.pos_of_ne_zero hn)]
+    congr 1
+    cases s <;> cases a <;> cases t <;> rfl
+
+/-- swapping | and − (the mirror) turns ×|3 into ×(−3) -/
+theorem coll_r_mirror (k u x : arms) :
+    map swap_nq (coll_r k u x) = coll_r (map swap_nq k) (map swap_nq u) (map swap_nq x) := by
+  have inj : ∀ a b, swap_nq a = swap_nq b → a = b := by
+    intro a b h; cases a <;> cases b <;> first | rfl | exact absurd h (by decide)
+  unfold coll_r
+  rw [mag_map]
+  split
+  · exact map_halve _ x
+  · rw [map_comb _ inj]
+    congr 1
+    rw [← of_sgn_mag x]; generalize x.sgn = t; generalize x.mag = n
+    rw [← of_sgn_mag k]; generalize k.sgn = a; generalize k.mag = m
+    by_cases hm : m = 0
+    · subst hm; simp [arms.mul, map]
+    by_cases hn : n = 0
+    · subst hn; simp [arms.mul, map]
+    rw [map_of, code.mul_of_of _ _ _ _ (Nat.pos_of_ne_zero hm) (Nat.pos_of_ne_zero hn), map_of,
+      map_of, code.mul_of_of _ _ _ _ (Nat.pos_of_ne_zero hm) (Nat.pos_of_ne_zero hn)]
+    congr 1
+    cases a <;> cases t <;> rfl
+
+/-- so: rotating the other way (×(−3)) is the mirror image of ×|3 … -/
+example (x : arms) : map swap_nq (coll_r (plec 3) (plus 1) x) =
+    coll_r (minus 3) (plus 1) (map swap_nq x) := coll_r_mirror _ _ _
+/-- … and adding |1 instead of +1 is a rotation of it -/
+example (x : arms) : map (fun t => sign.plec * t) (coll_r (plec 3) (plus 1) x) =
+    coll_r (plec 3) (plec 1) (map (fun t => sign.plec * t) x) := coll_r_rotate _ _ _ _
+
 end pleccative

@@ -18,3 +18,4 @@ import pleccative.sign_tables
 import pleccative.exponents
 import pleccative.collatz
 import pleccative.order_and_n_signs
+import pleccative.bit_widths
