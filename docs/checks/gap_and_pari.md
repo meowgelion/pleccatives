@@ -23,6 +23,8 @@ gap -q gap/checks.g          # about 7 seconds
 
 and [`gap/five_signs.g`](../../gap/five_signs.g) goes through all 56 five-sign multiplications. it finds 6 classes and works out what each one satisfies (table in [n_signs_and_orders](../generalizations/n_signs_and_orders.md)): only the cyclic one is commutative, and one non-associative class still has well-defined powers.
 
+and [`gap/models.g`](../../gap/models.g) redoes the [compendium model audit](compendium_models.md) and its fixes (K, V, the multivalued product including all 823 543 completions, D, H, I, R, O, the spiral grid). about 2 minutes, almost all of it the big search.
+
 ## pari/gp: [`python/check_pari.py`](../../python/check_pari.py)
 
 ```
@@ -41,6 +43,13 @@ pip install cypari2 && python3 python/check_pari.py
 | n signs fit b bits exactly ⟺ the order of 2 mod n divides b | now proved for 3, 5, 7, 15, 17 in `bit_widths.lean` |
 | a prime is `a² − ab + b²` (the plane norm of a pile on two rays) ⟺ p = 3 or p ≡ 1 mod 3 | new |
 
+and [`pari/models.gp`](../../pari/models.gp) is a plain gp script for the model audit: the spiral as actual complex numbers to 60 digits, model V on real laurent series, K's sign level as GF(4), H and I with rational sizes, D, R and O with irrational inputs.
+
+```
+gp -q pari/models.gp                     # with the gp binary
+cd pari && python3 run.py models.gp      # without it (cypari2)
+```
+
 ### the bit-width rule, explained
 
 `n` divides `2ᵇ − 1` exactly when 2 "comes back to 1" mod n within b steps. that's when the multiplicative order of 2 mod n divides b. the orders:
@@ -54,4 +63,4 @@ so three signs fit every even width, five or fifteen fit every multiple of 4, se
 ## what about magma, latex, overleaf?
 
 - **magma** is commercial, so it can't run here. gap and pari/gp cover what it would be used for in this repo.
-- **latex / overleaf** only typesets. they don't check math, so they add nothing to correctness. a paper version is easy to make later if you want one for reading.
+- **latex / overleaf** only typesets. it doesn't check math. the paper in `paper/` is for reading, and every theorem in it points at the lean name that proves it.

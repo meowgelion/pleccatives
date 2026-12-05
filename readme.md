@@ -12,7 +12,7 @@ besides `+` and `−` there's `|`, read "pleccative" ("plec" for short). `|3` is
           −
 ```
 
-this repo works out what actually holds for these numbers. it sits next to the compendium doc (*pleccative numbers: theories, axioms and open problems*). it's for fun, but the math is meant to be right. so the claims are proved in lean 4 (no `sorry`, standard axioms only), checked by brute force in python, and the computer side is a c library tested on billions of cases. the big counts and number theory are cross-checked a third way in gap and pari/gp ([gap_and_pari](docs/checks/gap_and_pari.md)).
+this repo works out what actually holds for these numbers. it sits next to the compendium doc (*pleccative numbers: theories, axioms and open problems*). it's for fun, but the math is meant to be right. so the claims are proved in lean 4 (no `sorry`, standard axioms only), checked by brute force in python, and the computer side is a c library tested on billions of cases. the big counts, the number theory and the whole [model audit](docs/checks/compendium_models.md) are cross-checked a third way in gap and pari/gp ([gap_and_pari](docs/checks/gap_and_pari.md)).
 
 ## the rules
 
@@ -111,7 +111,8 @@ lean/              lean 4 proofs, core lean only (no mathlib)
 c/                 plec.h (the library), test.c, bench.c, bench_results.txt, pyshim.c
 python/            arms.py (reference), check_*.py (incl. check_pari.py), variations.py, collatz.py,
                    n_signs.py, n_sign_encoding.py, bracket_game.py, make_figures.py
-gap/               checks.g (cross-checks), five_signs.g (the 6 five-sign multiplications)
+gap/               checks.g (cross-checks), five_signs.g (the 6 five-sign multiplications), models.g (model audit)
+pari/              models.gp (model audit in plain gp), run.py (runs it through cypari2)
 figures/
 ```
 
@@ -134,7 +135,8 @@ pip install cypari2 && python3 check_pari.py   # pari/gp cross-checks
 
 python3 n_sign_encoding.py && python3 collatz.py 1000000 && python3 check_models.py && python3 check_spiral.py
 
-cd gap && gap -q checks.g && gap -q five_signs.g   # gap cross-checks (needs gap 4.12+)
+cd gap && gap -q checks.g && gap -q five_signs.g && gap -q models.g   # gap cross-checks (needs gap 4.12+)
+cd pari && python3 run.py models.gp   # or gp -q models.gp
 
 cd paper && pdflatex pleccative.tex               # or upload paper/ to overleaf
 ```

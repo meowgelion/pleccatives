@@ -1,6 +1,6 @@
 # auditing the compendium's provisional models
 
-lean: [`models/`](../../lean/pleccative/models/) (one file per model, fixes in `model_fixes.lean` and `model_spiral.lean`) · searches: `python/check_models.py`, `python/check_spiral.py`
+lean: [`models/`](../../lean/pleccative/models/) (one file per model, fixes in `model_fixes.lean` and `model_spiral.lean`) · gap: [`gap/models.g`](../../gap/models.g) · pari/gp: [`pari/models.gp`](../../pari/models.gp) · python: `python/check_models.py`, `python/check_spiral.py`
 
 the compendium lists a dozen alternative or half-finished models. each one was formalized exactly as written, with unstated cases left as "unspecified" instead of guessed. then the stated claims were checked, contradictions searched for, and the question asked: can any way of filling the gaps rescue what fails?
 
@@ -24,6 +24,25 @@ the compendium lists a dozen alternative or half-finished models. each one was f
 | **orderings** | ✅ | ✅ | the compendium's own warning, proved |
 | **L** Lie-theoretic | — | — | still undefined; its one concrete claim holds, and the plane and the circulant matrices are working models |
 | **spiral** | — | ✅ defined | three interleaved log-spirals, `s·a ↦ ω^j · a^(1+ik)`. the cyclic product is exact, and real-axis crossings respect multiplication. addition needs a choice (snapping isn't associative) |
+
+## who checked what
+
+every model is proved in lean, then redone from scratch in gap (finite tables, exhaustive) and pari/gp (real, complex and series arithmetic). the three were written separately, so a mistake would have to happen the same way three times.
+
+| model | lean | gap (`gap/models.g`) | pari/gp (`pari/models.gp`) |
+|---|---|---|---|
+| R | the 4 counterexamples | the 4 counterexamples | still non-associative with √2 and π |
+| S | `no_completion_*` | (S is covered by lean + python) | (same) |
+| O | 7 examples, non-commuting | 7 examples, non-commuting | the jump at x = b with 40-digit offsets |
+| H fix | `h_mul_assoc`, `h_no_distributive` | associative and commutative on 13 elements, the distributivity counterexample | associative with rational sizes, 2000 random triples |
+| D fix | `six_impossible`, `d_order_free` | every reachable answer of (5, 4, 10) | same, recomputed |
+| K | `kmem`, `associative_upto2` | associative, reversible, unique negatives (sizes ≤ 4); sign level = GF(4) via `Z(4)` | sign level = GF(4) via `ffgen` |
+| V | `v6` hyperfield laws | all laws on 7 elements; sign group is C6 | signs of real laurent series: products multiply, sums land in the table, cancellation hits all 6 signs |
+| I fix | `i_stipulation`, `i_two_signs`, `i_rotate`, `i_scale` | the same four, integer piles | the same with rational piles and scalings |
+| multivalued | `route2`, `route3`, `cyclic_sets` | 49 → 0 strict / 16 weak, all 823 543 completions → 49 strict, the cyclic route | (finite, so gap's job) |
+| spiral | `spiral_obstruction`, `angle_mul`, `no_collisions` | angle grid: angles add, no collisions | the actual complex points to 60 digits: product is exact, the twist is multiplicative, the axis crossings, |1·|1 ≠ |1 |
+
+both scripts fail loudly if any line is wrong. i checked that by breaking one expected answer in each (D's list), and both stopped with `FAIL: D`.
 
 ## the fixes
 

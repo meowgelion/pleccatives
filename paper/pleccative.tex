@@ -198,7 +198,7 @@ The case $n=2$ is the familiar fact that signed integers cannot sit symmetricall
 With $x\mapsto x/2$ for even sizes and $x\mapsto 3x\comb(+1)$ otherwise (where $3x$ keeps the ray), the rays $\pm$ carry ordinary Collatz on $\Z$, and the $\pl$ ray is conjugate to the $-$ ray. \lean{line\_coll, coll\_swap}
 The variant in which odd steps multiply by $\plec3$ (so the ray turns) is new. Its cycles $+1\to\plec2\to\plec1\to-2\to-1\to+4\to+2$ and a $31$-cycle through $+41$ are verified \lean{collatz.lean}, and every start of size $\le 10^6$ on every ray reaches one of them \checked{collatz.py}. Its variants are relabellings of it \lean{coll\_r\_mirror, coll\_r\_rotate}. Conway showed that generalized Collatz problems can be undecidable \cite{conway}.
 
-\section{Auditing the compendium's provisional models}
+\section{Auditing the compendium's provisional models}\label{sec:audit}
 
 Each provisional model of the compendium was formalized exactly as written, with unspecified cases left open. Where a property fails using only stated rules, the failure holds for \emph{every} completion.
 \begin{center}
@@ -223,7 +223,7 @@ spiral & If $\plec a\cdot\plec b=\plec{(ab)}$ in $\C$ then $\plec1=1$ \lean{spir
 
 \section{Verification}
 
-All Lean statements are in core Lean~4 (no Mathlib) with integer sizes. They use only the standard axioms and contain no \texttt{sorry}. Statements marked ``checked'' are verified by brute force or high-precision numerics (Python), and the group- and number-theoretic counts are reproduced independently in GAP (with the LOOPS package) and PARI/GP. The real-number versions of the hyperaddition results follow from the same linear algebra without the parity conditions; those proofs are on paper only.
+All Lean statements are in core Lean~4 (no Mathlib) with integer sizes. They use only the standard axioms and contain no \texttt{sorry}. Statements marked ``checked'' are verified by brute force or high-precision numerics (Python), and the group- and number-theoretic counts are reproduced independently in GAP (with the LOOPS package) and PARI/GP. The model audit of Section~\ref{sec:audit} and its fixes are checked three times: in Lean, exhaustively in GAP (\texttt{gap/models.g}), and numerically in PARI/GP (\texttt{pari/models.gp}: the spiral to 60 digits, model V on real Laurent series, the sign level of K as $\mathbb{F}_4$). The real-number versions of the hyperaddition results follow from the same linear algebra without the parity conditions; those proofs are on paper only.
 
 \begin{thebibliography}{9}
 \bibitem{bb} M.~Baker, N.~Bowler, \emph{Matroids over partial hyperstructures}, Adv.\ Math.\ (2019); arXiv:1709.09707.
