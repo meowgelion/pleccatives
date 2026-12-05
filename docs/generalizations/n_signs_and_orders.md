@@ -15,7 +15,7 @@ glue `n` rays at one zero, with the same rule: same ray adds, different rays fig
   |---|---|---|---|---|
   | distributive multiplications with + as 1 | 1 | **1** | 4 | 56 |
 
-  so three signs is the last case where the multiplication is forced. from 5 on, some choices aren't even associative.
+  so three signs is the last case where the multiplication is forced. from 5 on, some choices aren't even associative. (gap's LOOPS package confirms these counts: up to isomorphism there are 2 loops of order 4 and 6 of order 5, and 5 of those 6 are non-associative.)
 
 ## why three signs fit computers so well
 
@@ -28,6 +28,8 @@ n rays fit a b-bit word with nothing wasted exactly when `n` divides `2ᵇ − 1
 | 5 | always (`five_fits`: 16ᵏ − 1) |
 | 15, 17 | always (`seventeen_fits`: 256ᵏ − 1) |
 | 7 | never for these widths |
+
+the general rule: n signs fit b bits exactly when the multiplicative order of 2 mod n divides b (checked with pari/gp, see [gap_and_pari](../checks/gap_and_pari.md)).
 
 the two-sign line explains something you've seen before. ordinary signed numbers can't split evenly around one zero in b bits, so computers pick between two's complement (lopsided: −128..127) and sign-magnitude (two zeros). three signs don't have that problem.
 

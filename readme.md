@@ -12,7 +12,7 @@ besides `+` and `−` there's `|`, read "pleccative" ("plec" for short). `|3` is
           −
 ```
 
-this repo works out what actually holds for these numbers. it sits next to the compendium doc (*pleccative numbers: theories, axioms and open problems*). it's for fun, but the math is meant to be right. so the claims are proved in lean 4 (no `sorry`, standard axioms only), checked by brute force in python, and the computer side is a c library tested on billions of cases.
+this repo works out what actually holds for these numbers. it sits next to the compendium doc (*pleccative numbers: theories, axioms and open problems*). it's for fun, but the math is meant to be right. so the claims are proved in lean 4 (no `sorry`, standard axioms only), checked by brute force in python, and the computer side is a c library tested on billions of cases. the big counts and number theory are cross-checked a third way in gap and pari/gp ([gap_and_pari](docs/checks/gap_and_pari.md)).
 
 ## the rules
 
@@ -76,7 +76,7 @@ docs/
   computing/       bits_and_bytes
   generalizations/ n_signs_and_orders
   fun/             collatz
-  checks/          checking_the_compendium
+  checks/          checking_the_compendium, gap_and_pari
   variations.md    every version of every operation in one table
   ideas.md         more math + fun things to build
   open_questions.md
@@ -103,8 +103,9 @@ lean/              lean 4 proofs, core lean only (no mathlib)
     collatz.lean          pleccative collatz = ordinary collatz twice; the rotating one's cycles
     order_and_n_signs.lean  no compatible order; which numbers of signs fit in bits
 c/                 plec.h (the library), test.c, bench.c, bench_results.txt, pyshim.c
-python/            arms.py (reference), check_*.py, variations.py, collatz.py, n_signs.py,
-                   bracket_game.py, make_figures.py
+python/            arms.py (reference), check_*.py (incl. check_pari.py), variations.py, collatz.py,
+                   n_signs.py, bracket_game.py, make_figures.py
+gap/               checks.g: independent cross-checks in gap (with the LOOPS package)
 figures/
 ```
 
@@ -123,11 +124,14 @@ python3 check_matrices.py                   # needs mpmath
 python3 check_ideas.py
 python3 variations.py && python3 collatz.py && python3 n_signs.py
 cc -O2 -shared -fPIC -o ../c/libplecshim.so ../c/pyshim.c && python3 check_c_vs_python.py
+pip install cypari2 && python3 check_pari.py   # pari/gp cross-checks
+
+cd gap && gap -q checks.g                      # gap cross-checks (needs gap 4.12+)
 ```
 
 ## honesty section
 
 - lean proofs use integer sizes (so plain lean + `omega` can do it). real-number versions are the same algebra without the parity conditions, but those proofs are on paper only.
-- a few things are checked rather than proved: the 5/27 probability, the n-sign results, the collatz cycle search, the dynamics threshold (paper + sympy), tropical associativity beyond size 3, the bracket-game table, and everything in [ideas](docs/ideas.md) marked "checked".
+- a few things are checked rather than proved: the 5/27 probability, the n-sign results (python + gap), the collatz cycle search, the dynamics threshold (paper + sympy), tropical associativity beyond size 3, the bracket-game table, and everything in [ideas](docs/ideas.md) marked "checked".
 - not new: unique inverses in monoids, the plane (it's golden's polysign / ℂ), the sign hyperfield, viro's triangle hyperfield, roots-of-unity filters, symmetrical components, higman's theorem. new-to-the-compendium, as far as i know: everything in "main results" except the dynamics number. i haven't done a real literature search.
 - couldn't reproduce the compendium's "147 failures out of 484 ordered pairs".
