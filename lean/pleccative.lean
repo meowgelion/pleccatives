@@ -28,3 +28,5 @@ import pleccative.models.model_k
 import pleccative.models.model_v
 import pleccative.models.model_i
 import pleccative.models.model_misc
+import pleccative.models.model_fixes
+import pleccative.models.model_spiral

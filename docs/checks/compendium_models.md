@@ -1,6 +1,6 @@
 # auditing the compendium's provisional models
 
-lean: [`models/`](../../lean/pleccative/models/) (one file per model) · searches: `python/check_models.py`
+lean: [`models/`](../../lean/pleccative/models/) (one file per model, fixes in `model_fixes.lean` and `model_spiral.lean`) · searches: `python/check_models.py`, `python/check_spiral.py`
 
 the compendium lists a dozen alternative or half-finished models. each one was formalized exactly as written, with unstated cases left as "unspecified" instead of guessed. then the stated claims were checked, contradictions searched for, and the question asked: can any way of filling the gaps rescue what fails?
 
@@ -8,20 +8,69 @@ the compendium lists a dozen alternative or half-finished models. each one was f
 
 ## summary
 
-| model | status | the main finding |
-|---|---|---|
-| **R** binary-tagged reals | ✅ consistent, every claim confirmed | all 4 counterexamples check out. no additive identity, no multiplicative identity (proved for every candidate) |
-| **S** sign-reversing | ✅ consistent where specified | every failure (no identity, non-associative + and ×, non-distributive) uses only stated rules, so **no completion can fix them** |
-| **O** real pleccation | ✅ well defined | all 7 worked examples confirmed. outputs keep x's sign (proved). new: two pleccations don't commute, `(36|19)|18 = 35` but `(36|18)|19 = 37` |
-| **H** hierarchical absorption | ⚠️ addition good, multiplication broken | addition is a commutative, associative, ordered monoid (proved). the stated multiplication can't be associative or distributive under **any** completion. extinction isn't division |
-| **D** charged fusion | ❌ the worked example is impossible | from `+5, −4, |10`, the reported `|6` can't come out of **any** cancellation (only `|1 |3 |5 |7 |9` can). the compendium's own repair rule works and gives `|9` with charge −, but it inherits order-dependence and the charge can't recover what cancelled |
-| **K** tripod hyperfield | ✅ consistent, a real hyperfield | associative, reversible, every element its own negative (kernel: sizes ≤ 2; python: ≤ 5). it's the tropical version of the 4-element field F₄ |
-| **V** six-sign valued | ✅ consistent, a real hyperfield | the 7-element sign table is associative, reversible, distributive, with unique negatives (all checked). six signs means it has an honest −1 |
-| **I** indeterminate pole | ⚠️ consistent only with a cost | the three-at-once rule `+r, −r, |r → i·r` forces giving up "three-way cancellation counts as nothing" (proved). an absorbing `i` can't distribute |
-| **multivalued product** | ⚠️ can't be strictly associative | if + acts as 1, there are 49 ways to fill the table. **none** is strictly associative and 16 are weakly associative (kernel-checked; python searched all 823 543 fillings) |
-| **orderings** | ✅ the compendium's warning confirmed | cyclic dominance can't be transitive, and it contradicts the intermediate order on `|1` vs `+1`, so they can't be one relation (proved) |
-| **L** Lie-theoretic | — nothing to check yet | no operations are defined. its one concrete claim (with α+β+γ = 0, exponents only see ℝ³/(1,1,1)) is `to_plane_triple`, and the plane and the circulant matrices are working models |
-| **spiral** | — nothing to check yet | no parameterization or arithmetic is defined |
+"before" is the model as the compendium writes it. "after" is with the fixes below.
+
+| model | before | after | the main finding |
+|---|---|---|---|
+| **R** binary-tagged reals | ✅ | ✅ | all 4 counterexamples confirmed; no additive or multiplicative identity |
+| **S** sign-reversing | ✅ where specified | ✅ | every failure uses only stated rules, so **no completion can fix them**. that's a property of S, not a bug |
+| **O** real pleccation | ✅ | ✅ | all 7 examples confirmed; outputs keep x's sign; two pleccations don't commute |
+| **H** hierarchical absorption | ⚠️ | ✅ associative / ❌ distributive (proved impossible) | addition is an ordered monoid. multiplication made **associative** by letting pleccatives win. **distributive is impossible** while ordinary numbers multiply normally |
+| **D** charged fusion | ❌ | ✅ | the reported `|6` is impossible. with the whole pile as the state, D doesn't depend on order and loses nothing |
+| **K** tripod hyperfield | ✅ | ✅ | a real hyperfield: the tropical version of F₄ |
+| **V** six-sign valued | ✅ | ✅ | a real hyperfield with an honest −1 |
+| **I** indeterminate pole | ⚠️ | ✅ | `i·r` = the uncertainty. report a pile as Balance + i·(smallest total). matches the stipulation exactly, order-free, and compatible with rotating and scaling |
+| **multivalued product** | ⚠️ | ✅ three routes | weak associativity (16 tables, the best possible with + as 1), or drop + as 1 (strict, but degenerate), or set `H(|,−) = {+}` (= cyclic, strict) |
+| **orderings** | ✅ | ✅ | the compendium's own warning, proved |
+| **L** Lie-theoretic | — | — | still undefined; its one concrete claim holds, and the plane and the circulant matrices are working models |
+| **spiral** | — | ✅ defined | three interleaved log-spirals, `s·a ↦ ω^j · a^(1+ik)`. the cyclic product is exact, and real-axis crossings respect multiplication. addition needs a choice (snapping isn't associative) |
+
+## the fixes
+
+### D: keep the pile
+
+make D's state the three sign totals instead of (position, charge). then:
+
+- **order can't matter**: `totals (xs ++ ys) = totals (ys ++ xs)` (`d_order_free`)
+- **nothing is forgotten**: everything the list could cancel to is determined by the state, and lists with different totals stay different
+- **the worked example, corrected**: `+5, −4, |10` has state (5, 4, 10). left to right gives `|9`, Balance gives `|5`, and the full set of answers is `|1, |3, |5, |7, |9`
+
+the old "charge" can be read off the pile if you want it, but it no longer has to carry history.
+
+### H: associative yes, distributive no
+
+- **the fix**: anything times a pleccative is the pleccative of the product of sizes, and zero still absorbs. `−3 × |2 = |6`. this is associative and commutative (`h_mul_assoc`, `h_mul_comm`), keeps 1 as the identity, and is ordinary on ordinary numbers.
+- **what can't be fixed** (`h_no_distributive`): no multiplication that's ordinary on ordinary numbers distributes over H's addition on both sides. distributing over `r·(x + |1)` forces `r × |1` to be a pleccative for every `r ≠ 0`. then `(1 + (−1)) × |1` is a pleccative, but `0 × |1 = (0 + 0) × |1` forces `0 × |1` to be ordinary. contradiction.
+
+### I: i·r is the uncertainty
+
+the hypersum of `(+r, −r, |r)` is a ball of radius `r` around 0. so model I's `i·r` can be read as **"center 0, uncertainty r"**. the completed model reports any pile as
+
+```
+(Balance, i · smallest total)          e.g.  +5, −4, |10  ↦  |5 + i·4
+```
+
+- it gives exactly the stipulated `+r, −r, |r ↦ i·r` (`i_stipulation`)
+- with a sign missing, it's ordinary pleccative addition with no `i` part (`i_two_signs`)
+- it's order-free, since it only looks at the totals
+- multiplying everything by `|1` rotates the answer and keeps the uncertainty (`i_rotate`). scaling by `k` scales both parts (`i_scale`)
+
+the cost from the audit is still there (it isn't blind to three-way cancellation), but now it has a meaning: three-way cancellation is exactly what creates uncertainty.
+
+### the multivalued product: three ways out
+
+1. **weak associativity**, 16 completions. that's the most you can get with `+` as 1 (proved). one of them is the cyclic table with an extra `−` in `H(|,−)`.
+2. **drop `+` as 1**: strictly associative completions exist (`route2`), but they're degenerate. the simplest sends almost everything to `+`.
+3. **change `H(|,−)` to `{+}`**: that's the cyclic table, strictly associative and single-valued (`route3`).
+
+### spiral: defined
+
+- **a forced choice first** (`spiral_obstruction`): if pleccatives multiply like complex numbers and `|1` acts as their own 1 (`|a × |b = |(ab)`, as in models S and H), then `|1` has to *be* the ordinary 1. so a spiral with `|1 ≠ 1` uses the cyclic convention (`|1 × |1 = −1`).
+- **the model**: `s·a ↦ ω^j · a^(1+ik)` (j = 0, 1, 2 for `+`, `|`, `−`). that's the plane's three rays, each twisted into a logarithmic spiral. the twist `z ↦ z·|z|^(ik)` is multiplicative, so the cyclic product is literally complex multiplication (`check_spiral.py`). with `k = 2π/ln 2`, each spiral makes one full turn per doubling.
+- **crossings**: the positive real axis is crossed by `+` at sizes `2ⁿ`, by `|` at `2^(n+2/3)` and by `−` at `2^(n+1/3)`. the negative axis is crossed halfway between. crossings respect multiplication, with the usual sign rule (`crossings_multiply`), and no two different pleccative numbers ever land on the same point (`no_collisions`).
+- **still a choice**: two spiral points almost never add to a spiral point. snapping to the nearest one is commutative but not associative. a set-valued sum would be the other option.
+
+note that this spiral twists all three signs. the compendium's sketch has `+` and `−` as a straight line with only `|` winding. that version can't keep the cyclic product, because squaring a winding `|` lands off the line, so it would need snapping for multiplication too.
 
 ## the details worth knowing
 
@@ -56,6 +105,7 @@ once + acts as 1, the given entries `H(−,|) = {+}` and `H(|,−) = {+,−}` le
 
 ## what this means for the compendium
 
-- **solid:** R, O, K, V, H's addition, and the main arms model.
-- **needs rewriting:** D's worked example (wrong value), H's multiplication, and S's multiplication and addition laws.
-- **needs definitions before anything can be said:** L and the spiral.
+- **solid:** R, O, K, V, H's addition, the orderings warning, and the main arms model.
+- **fixed here:** D (pile state, corrected example), H's multiplication (associative version), I (uncertainty reading), the multivalued product (three routes), the spiral (defined).
+- **can't be fixed, proved:** distributive multiplication for H, and associativity/identity/distributivity for S under any completion.
+- **still needs definitions:** L.

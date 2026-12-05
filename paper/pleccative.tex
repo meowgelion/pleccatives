@@ -210,12 +210,13 @@ Model & Finding \\
 R & Consistent; all stated counterexamples confirmed; no additive or multiplicative identity. \lean{model\_r} \\
 S & No completion of the unspecified cases is associative, distributive, or has a multiplicative identity. \lean{model\_s} \\
 O & Well defined; examples confirmed; pleccations do not commute in general. \lean{model\_o} \\
-H & Addition is an ordered commutative monoid; the stated multiplication is non-associative and non-distributive under every completion. \lean{model\_h} \\
-D & The reported value $\plec6$ for $+5,-4,\plec{10}$ lies outside the hypersum $\{\plec1,\plec3,\plec5,\plec7,\plec9\}$, so no cancellation produces it. \lean{six\_impossible} \\
+H & Addition is an ordered commutative monoid; the stated multiplication fails under every completion. Letting pleccatives absorb gives an associative product \lean{h\_mul\_assoc}, but no product that is ordinary on reals distributes \lean{h\_no\_distributive}. \\
+D & The reported value $\plec6$ for $+5,-4,\plec{10}$ lies outside the hypersum $\{\plec1,\plec3,\plec5,\plec7,\plec9\}$ \lean{six\_impossible}. Fix: take the pile as the state; it is order-free \lean{d\_order\_free}. \\
 K & A hyperfield: the tropical extension of $\mathbb{F}_4$ (each element its own negative). \lean{model\_k} \\
 V & A hyperfield with six signs and a genuine $-1$. \lean{model\_v} \\
-I & The ternary rule $(+r,-r,\plec r)\mapsto ir$ is incompatible with invariance under three-way cancellation. \lean{no\_invariant\_i\_rule} \\
-mult.-valued & With $+$ as identity: $49$ completions, none strictly associative, $16$ weakly associative. \lean{completions} \\
+I & The ternary rule $(+r,-r,\plec r)\mapsto ir$ is incompatible with invariance under three-way cancellation \lean{no\_invariant\_i\_rule}. Fix: read $ir$ as uncertainty, reporting $(\text{Balance}, i\cdot S)$; it meets the stipulation and commutes with rotation and scaling. \lean{i\_stipulation, i\_rotate, i\_scale} \\
+mult.-valued & With $+$ as identity: $49$ completions, none strictly associative, $16$ weakly associative \lean{completions}. Dropping the identity or setting $H(\pl,-)=\{+\}$ (cyclic) restores strict associativity. \lean{route2, route3} \\
+spiral & If $\plec a\cdot\plec b=\plec{(ab)}$ in $\C$ then $\plec1=1$ \lean{spiral\_obstruction}. Defined as $s a\mapsto\omega^j a^{1+ik}$: the cyclic product is complex multiplication and axis crossings respect it. \lean{crossings\_multiply, no\_collisions} \\
 \bottomrule
 \end{tabular}
 \end{center}
