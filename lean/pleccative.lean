@@ -19,3 +19,12 @@ import pleccative.exponents
 import pleccative.collatz
 import pleccative.order_and_n_signs
 import pleccative.bit_widths
+import pleccative.models.model_r
+import pleccative.models.model_o
+import pleccative.models.model_s
+import pleccative.models.model_h
+import pleccative.models.model_d
+import pleccative.models.model_k
+import pleccative.models.model_v
+import pleccative.models.model_i
+import pleccative.models.model_misc

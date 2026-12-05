@@ -63,6 +63,8 @@ no bit layout lets a normal (associative) adder do pleccative addition. that's a
 
 **every version of every operation, side by side: [variations](docs/variations.md).**
 
+**the compendium's provisional models (R, S, O, H, D, K, V, I, the multivalued product, orderings, L, spiral), each formalized and checked: [compendium_models](docs/checks/compendium_models.md).** short version: R, O, K, V and H's addition hold up. D's worked example is impossible under any cancellation. H's and S's multiplication can't be fixed by any completion. the multivalued product can only be weakly associative.
+
 ## layout
 
 ```
@@ -77,7 +79,7 @@ docs/
   computing/       bits_and_bytes
   generalizations/ n_signs_and_orders
   fun/             collatz
-  checks/          checking_the_compendium, gap_and_pari
+  checks/          checking_the_compendium, gap_and_pari, compendium_models
   variations.md    every version of every operation in one table
   ideas.md         more math + fun things to build
   open_questions.md
@@ -104,6 +106,7 @@ lean/              lean 4 proofs, core lean only (no mathlib)
     collatz.lean          pleccative collatz = ordinary collatz twice; the rotating one's cycles
     order_and_n_signs.lean  no compatible order; which numbers of signs fit in bits
     bit_widths.lean       n signs fit b bits ⟺ order of 2 mod n divides b (n = 3, 5, 7, 15, 17)
+    models/               the compendium's models: model_r, _s, _o, _h, _d, _k, _v, _i, _misc
 c/                 plec.h (the library), test.c, bench.c, bench_results.txt, pyshim.c
 python/            arms.py (reference), check_*.py (incl. check_pari.py), variations.py, collatz.py,
                    n_signs.py, n_sign_encoding.py, bracket_game.py, make_figures.py
@@ -128,7 +131,7 @@ python3 variations.py && python3 collatz.py && python3 n_signs.py
 cc -O2 -shared -fPIC -o ../c/libplecshim.so ../c/pyshim.c && python3 check_c_vs_python.py
 pip install cypari2 && python3 check_pari.py   # pari/gp cross-checks
 
-python3 n_sign_encoding.py && python3 collatz.py 1000000
+python3 n_sign_encoding.py && python3 collatz.py 1000000 && python3 check_models.py
 
 cd gap && gap -q checks.g && gap -q five_signs.g   # gap cross-checks (needs gap 4.12+)
 
