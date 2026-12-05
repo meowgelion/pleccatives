@@ -41,8 +41,15 @@ ok("2^(|1) · 2^(|1) = 2^(|2): exponent laws hold for matrix (pile) addition")
 # but the matrix of |1 + (−1) is p + p², not the zero matrix the arms would give
 assert (p + p**2) != matrix(3, 3)
 ok("matrix addition is pile addition: |1 + (−1) is p + p², not 0")
+m_neg = expm(t * p**2)          # 2^(−1) where −1 = p² (cyclic product)
+want_neg = coef[0] * i3 + coef[2] * p + coef[1] * p ** 2
+assert max(abs(m_neg[r, c] - want_neg[r, c]) for r in range(3) for c in range(3)) < mpf(10) ** -30
+ok("2^(−1) = 1.05566 i + 0.24156 p + 0.70278 p²: the mirror of 2^(|1), and not 1/2")
 k = 2 * pi / (3 * sqrt(3))
 e = expm(k * (p - p**2))
 assert max(abs(e[r, c] - p[r, c]) for r in range(3) for c in range(3)) < mpf(10) ** -30
 ok("|1 = exp((2π/3√3)(p − p²)), the pleccative version of i = e^(iπ/2)")
+full = expm((2 * pi / sqrt(3)) * (p - p**2))
+assert max(abs(full[r, c] - i3[r, c]) for r in range(3) for c in range(3)) < mpf(10) ** -30
+ok("exp((2π/√3)(p − p²)) = i, so logs are defined up to multiples of that")
 print("\nall good.")
