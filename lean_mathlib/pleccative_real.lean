@@ -8,3 +8,7 @@ import pleccative_real.signs
 import pleccative_real.algebra
 import pleccative_real.finite
 import pleccative_real.model_k
+import pleccative_real.tropical
+import pleccative_real.poly_k
+import pleccative_real.bracketings
+import pleccative_real.calculus

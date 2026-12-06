@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-This is a walkthrough of what can and can't be done with a third sign, written so each step rests on the ones before it. We start from the bare definition, prove exactly where ordinary addition breaks, show that no associative repair keeps the pleccative cancellation rule, and build the structures that do work: hyperaddition on piles, and a single axiom list, the \emph{pleccative hyperfield}, with three verified examples. Sizes are real numbers throughout. Every result carries the name of the Lean~4 declaration that proves it: names starting \texttt{pleccative\_real} are in the Mathlib add-on (real sizes), the others are in the core package (whole-number sizes). A script checks that every name cited here exists.
+This is a walkthrough of what can and can't be done with a third sign, written so each step rests on the ones before it. We start from the bare definition, prove exactly where ordinary addition breaks, show that no associative repair keeps the pleccative cancellation rule, and build the structures that do work: hyperaddition on piles, a single axiom list (the \emph{pleccative hyperfield}) with three verified examples, and tropical pleccatives, which keep both cancellers. We finish with polynomials over $K$, where random bracketings land, and calculus on the arms. Sizes are real numbers throughout. Every result carries the name of the Lean~4 declaration that proves it: names starting \texttt{pleccative\_real} are in the Mathlib add-on (real sizes), the others are in the core package (whole-number sizes). A script checks that every name cited here exists.
 \end{abstract}
 
 \tableofcontents
@@ -280,14 +280,80 @@ The following hold.
 \lean{pleccative\_real.i\_stipulation, pleccative\_real.i\_two\_signs, pleccative\_real.i\_rotate, pleccative\_real.i\_scale}
 \end{theorem}
 
+
+\section{Keeping both cancellers: tropical pleccatives}
+
+Theorem~\ref{thm:general}(3) says a hyperfield must give up one of $+1$'s cancellers. Giving up unique negatives instead also works.
+
+\begin{definition}
+\emph{Tropical pleccatives}: the bigger size wins; equal sizes on the same ray give that number; equal sizes on different rays give either of them, or anything strictly smaller on any ray.
+\lean{pleccative\_real.tadd}
+\end{definition}
+
+\begin{theorem}
+For real sizes:
+\begin{enumerate}[nosep]
+\item The hypersum of any list is determined by the top size $m$ and the set $T$ of rays that reach it: one ray gives just that number; two or more give those top numbers together with everything smaller than $m$.
+\item Hence the addition is associative.
+\item $+1$ cancels against both $-1$ and $\plec1$; in general $0 \in x \hplus y$ iff $x = y = 0$ or $x, y$ have the same size on different rays.
+\item No pleccative hyperfield has this addition.
+\end{enumerate}
+\lean{pleccative\_real.tsum\_iff, pleccative\_real.t\_assoc, pleccative\_real.two\_cancellers, pleccative\_real.zero\_mem\_tadd, pleccative\_real.not\_a\_hyperfield}
+\end{theorem}
+
+So both of $+1$'s cancellers and associativity can coexist, but only in an addition that is multivalued and has no unique negatives.
+
+\section{Polynomials over \texorpdfstring{$K$}{K}}
+
+\begin{theorem}
+In $K$, the hypersum of any list is determined by the top size $M$ and the sum in $\F_4$ of the signs reaching $M$: a sign $s$ gives $\{sM\}$, and $0$ gives everything smaller than $M$. Consequently $a$ is a root of $\sum c_i x^i$ (that is, $0 \in \sum c_i a^i$) iff the signs of the largest terms $c_i a^i$ cancel in $\F_4$.
+\lean{pleccative\_real.ksum\_iff, pleccative\_real.root\_iff}
+\end{theorem}
+
+The size of a root is therefore a tropical root (a slope of the Newton polygon), and its sign is a root in $\F_4^\times$ of the initial form at that size.
+
+\begin{example}
+The roots of $x^3 + 1$ over $K$ are exactly the three numbers of size $1$, one on each ray. Over $\F_4$, $x^3 + 1 = (x+1)(x+w)(x+w^2)$.
+\lean{pleccative\_real.cube\_roots\_of\_one}
+\end{example}
+
+\begin{remark}
+$K$ is the tropical extension of $\F_4$ by $(\R_{>0}, \cdot)$, so Gunn's theorem for split tropical extensions predicts that the Baker--Lorscheid multiplicity of a root equals the multiplicity of its sign in the initial form over $\F_4$. We computed multiplicities directly from the Baker--Lorscheid recursion for 854 random polynomials. They match on all 761 roots, with the $\F_4$ side recomputed independently in PARI/GP and GAP. This part is checked, not proved in Lean.
+\end{remark}
+
+\section{Where bracketings land}
+
+\begin{theorem}
+Three nonzero numbers on three different rays: both bracketings, in every order, land at distance exactly $\min(a,b,c)$ from Balance, that is, on the boundary of the hypersum ball.
+\lean{pleccative\_real.three\_on\_sphere, pleccative\_real.ordering}
+\end{theorem}
+
+For long random lists the picture changes. Fold left to right, with signs uniform over $k$ rays and sizes $\mathrm{Exp}(1)$. On its own ray the running total is pushed outward with probability $1/k$ and inward with probability $(k-1)/k$. If $a \sim \mathrm{Exp}(\lambda)$, one step sends the density $\lambda e^{-\lambda x}$ to
+\[ \tfrac1k \cdot \tfrac{\lambda}{1-\lambda}\big(e^{-\lambda x} - e^{-x}\big) + \tfrac{k-1}{k} \cdot \tfrac{\lambda}{1+\lambda}\big(e^{-\lambda x} + e^{-x}\big), \]
+which is $\lambda e^{-\lambda x}$ again exactly when $\lambda = (k-2)/k$.
+\lean{pleccative\_real.stationary\_rate}
+So for pleccatives ($k = 3$) the running total's size is stationary at $\mathrm{Exp}(1/3)$, with mean $3$. For $k = 2$ the rate is $0$: the ordinary random walk, which never settles. The integrals are checked by SymPy and to 58 digits by PARI/GP, and the law by simulation in Python and C. As $n$ grows the ball's radius grows linearly, so every bracketing scheme we tried ends up near the center in relative terms. The answers stay near $0$ while Balance drifts like $\sqrt n$.
+
+\section{Calculus on the arms}
+
+An arms-valued function on $[a,b]$ is three functions $g_+, g_-, g_\pl \ge 0$ with at most one nonzero at each point. Riemann piles converge to the three ray integrals, so the integral is the ball of radius $\min(\int g_+, \int g_-, \int g_\pl)$ around their Balance.
+
+\begin{theorem}
+\begin{enumerate}[nosep]
+\item A hypersum is a single point iff one of its totals is $0$.
+\item If $g_+, g_-, g_\pl$ are continuous and $f$ never vanishes on $[a,b]$, then $f$ stays on one ray, so the integral ball has radius $0$.
+\end{enumerate}
+\lean{pleccative\_real.single\_valued\_iff, pleccative\_real.one\_ray, pleccative\_real.radius\_zero}
+\end{theorem}
+
 \section{How this was checked}
 
 Every theorem above is proved in Lean~4. The core package uses no libraries and whole-number sizes. The add-on in \texttt{lean\_mathlib/} uses Mathlib and real sizes. Neither contains \texttt{sorry}, and the main results depend only on Lean's standard axioms. Independently written programs then check the same statements again:
 \begin{itemize}[nosep]
-\item \texttt{python/check\_real.py}: exact fractions, random and exhaustive grids;
-\item \texttt{gap/real\_addons.g}: GAP with rational sizes and its own $\mathrm{GF}(4)$;
-\item \texttt{pari/real\_addons.gp}: PARI/GP with rationals and with 60-digit reals;
-\item \texttt{c/real\_check.c}: every triple on a dyadic grid, which doubles store exactly;
+\item \texttt{python/check\_real.py}, \texttt{check\_poly\_k.py}, \texttt{check\_research.py}: exact fractions, random and exhaustive grids, SymPy integrals;
+\item \texttt{gap/real\_addons.g}, \texttt{research.g}, \texttt{poly\_k.g}: GAP with rational sizes and its own $\mathrm{GF}(4)$;
+\item \texttt{pari/real\_addons.gp}, \texttt{research.gp}, \texttt{poly\_k.gp}: PARI/GP with rationals, 60-digit reals, numerical integration and $\F_4$ factoring;
+\item \texttt{c/real\_check.c}, \texttt{research\_check.c}: every triple on a dyadic grid (exact in doubles), and $2\times10^5$-run simulations of the fold;
 \item \texttt{python/check\_tex\_tags.py}: every \texttt{[Lean: \dots]} tag in this document names a declaration that exists.
 \end{itemize}
 Each check was also run with a deliberately wrong statement, and each one failed, so none of them passes vacuously. \LaTeX{} itself checks nothing. The proofs are in Lean, and the tag checker only makes sure this document points at them correctly.
