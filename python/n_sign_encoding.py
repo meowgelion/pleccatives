@@ -1,7 +1,7 @@
 """
 the thirds encoding for any number of signs.   python3 n_sign_encoding.py
 
-with n signs and b bits, if n divides 2^b − 1 (see lean/pleccative/bit_widths.lean),
+with n signs and b bits, if n divides 2^b − 1 (see tests/lean/pleccative/bit_widths.lean),
 let M = (2^b − 1)/n and use blocks 1..M, M+1..2M, …: every code is a number and
 the same code-level addition works: same block → add the other size; different
 blocks → the bigger code loses the smaller size; tie → 0. tested here against a

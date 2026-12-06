@@ -1,5 +1,5 @@
 """
-python checks for the real-size add-on (lean_mathlib/), with exact fractions.
+python checks for the real-size add-on (tests/lean_mathlib/), with exact fractions.
 
     python3 check_real.py
 

@@ -13,7 +13,7 @@
  * get the same range. Block order + | - is the cyclic sign order, so multiplying
  * by |1 is just "add M to the code, wrap around".
  *
- * The algorithms here are the ones proved correct in lean/Pleccative/Bits.lean
+ * The algorithms here are the ones proved correct in tests/lean/pleccative/bits.lean
  * (Code.add_spec, Code.rot_spec, Code.mulc_spec, div_mod), and test.c checks them
  * exhaustively at 8 bits against a dumb reference.
  *

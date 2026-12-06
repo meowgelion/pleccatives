@@ -1,14 +1,14 @@
 # real sizes, and one axiom list
 
-lean: [`lean_mathlib/`](../../lean_mathlib/pleccative_real/) (uses mathlib) · walkthrough: [`paper/walkthrough.pdf`](../../paper/walkthrough.pdf) · checks: `python/check_real.py`, `gap/real_addons.g`, `pari/real_addons.gp`, `c/real_check.c`
+lean: [`tests/lean_mathlib/`](../../tests/lean_mathlib/pleccative_real/) (uses mathlib) · walkthrough: [`paper/walkthrough.pdf`](../../paper/walkthrough.pdf) · checks: `python/check_real.py`, `tests/gap/real_addons.g`, `tests/pari/real_addons.gp`, `c/real_check.c`
 
-the core proofs in `lean/` use whole-number sizes, because then plain lean and `omega` can do everything. that left two gaps: the real-number versions, and the lack of one definition everything else falls under. both are closed now. they live in a separate package so the core stays small and quick to build.
+the core proofs in `tests/lean/` use whole-number sizes, because then plain lean and `omega` can do everything. that left two gaps: the real-number versions, and the lack of one definition everything else falls under. both are closed now. they live in a separate package so the core stays small and quick to build.
 
 ## real sizes
 
 a number is a sign and a real size ≥ 0, with every size-0 number being the same zero. same combination rule as before.
 
-| result | whole sizes (`lean/`) | real sizes (`lean_mathlib/`) |
+| result | whole sizes (`tests/lean/`) | real sizes (`tests/lean_mathlib/`) |
 |---|---|---|
 | associator theorem: brackets matter iff three rays and middle < outer sum | `arms.assoc_of` | `pleccative_real.assoc_of` (same statement) |
 | no associative addition where +1 has two cancellers | `no_assoc_addition` | `pleccative_real.no_assoc_addition` |
@@ -33,7 +33,7 @@ ordinary addition can't be fixed. multivalued addition can be associative, thoug
 5. distributive: `t ∈ x ⊞ y` gives `a·t ∈ a·x ⊞ a·y`
 6. a turn `w` with `w³ = 1` and `w ≠ 1`. the three rays through x are x, w·x, w²·x.
 
-1–5 is the usual hyperfield (krasner, viro, baker–bowler). 6 is the pleccative part. it's `plec_hyperfield` in [`algebra.lean`](../../lean_mathlib/pleccative_real/algebra.lean).
+1–5 is the usual hyperfield (krasner, viro, baker–bowler). 6 is the pleccative part. it's `plec_hyperfield` in [`algebra.lean`](../../tests/lean_mathlib/pleccative_real/algebra.lean).
 
 ### what every one of them satisfies
 

@@ -11,7 +11,7 @@
   every element is its own negative. that's the "minus = plus" way around the
   three-sign no-go (compare `minus_collapses`). checked by the kernel for every
   triple with sizes ≤ 2 (the proof for every real size is in
-  lean_mathlib/pleccative_real/model_k.lean): associative, reversible, unique negative, and the sign
+  tests/lean_mathlib/pleccative_real/model_k.lean): associative, reversible, unique negative, and the sign
   rotations (unit multiplications) are automorphisms. over the reals scaling by
   any positive size is too; over the integers "anything smaller" isn't closed
   under scaling, which is the only reason we test units here.

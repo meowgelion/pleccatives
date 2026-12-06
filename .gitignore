@@ -1,4 +1,4 @@
-lean/.lake/
+tests/lean/.lake/
 __pycache__/
 *.pyc
 c/test
@@ -8,6 +8,6 @@ c/test_*
 paper/*.aux
 paper/*.log
 paper/*.out
-lean_mathlib/.lake/
+tests/lean_mathlib/.lake/
 c/real_check
 c/research_check

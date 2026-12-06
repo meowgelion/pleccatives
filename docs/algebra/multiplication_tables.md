@@ -1,6 +1,6 @@
 # every way to multiply signs
 
-lean: [`sign_tables.lean`](../../lean/pleccative/sign_tables.lean) · checks: `python/variations.py`
+lean: [`sign_tables.lean`](../../tests/lean/pleccative/sign_tables.lean) · checks: `python/variations.py`
 
 a sign table says which sign you get from sign × sign. sizes always multiply normally. there are 3⁹ = 19 683 possible tables, and this page sorts all of them.
 

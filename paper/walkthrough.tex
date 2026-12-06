@@ -348,11 +348,11 @@ An arms-valued function on $[a,b]$ is three functions $g_+, g_-, g_\pl \ge 0$ wi
 
 \section{How this was checked}
 
-Every theorem above is proved in Lean~4. The core package uses no libraries and whole-number sizes. The add-on in \texttt{lean\_mathlib/} uses Mathlib and real sizes. Neither contains \texttt{sorry}, and the main results depend only on Lean's standard axioms. Independently written programs then check the same statements again:
+Every theorem above is proved in Lean~4. The core package uses no libraries and whole-number sizes. The add-on in \texttt{tests/lean\_mathlib/} uses Mathlib and real sizes. Neither contains \texttt{sorry}, and the main results depend only on Lean's standard axioms. Independently written programs then check the same statements again:
 \begin{itemize}[nosep]
 \item \texttt{python/check\_real.py}, \texttt{check\_poly\_k.py}, \texttt{check\_research.py}: exact fractions, random and exhaustive grids, SymPy integrals;
-\item \texttt{gap/real\_addons.g}, \texttt{research.g}, \texttt{poly\_k.g}: GAP with rational sizes and its own $\mathrm{GF}(4)$;
-\item \texttt{pari/real\_addons.gp}, \texttt{research.gp}, \texttt{poly\_k.gp}: PARI/GP with rationals, 60-digit reals, numerical integration and $\F_4$ factoring;
+\item \texttt{tests/gap/real\_addons.g}, \texttt{research.g}, \texttt{poly\_k.g}: GAP with rational sizes and its own $\mathrm{GF}(4)$;
+\item \texttt{tests/pari/real\_addons.gp}, \texttt{research.gp}, \texttt{poly\_k.gp}: PARI/GP with rationals, 60-digit reals, numerical integration and $\F_4$ factoring;
 \item \texttt{c/real\_check.c}, \texttt{research\_check.c}: every triple on a dyadic grid (exact in doubles), and $2\times10^5$-run simulations of the fold;
 \item \texttt{python/check\_tex\_tags.py}: every \texttt{[Lean: \dots]} tag in this document names a declaration that exists.
 \end{itemize}

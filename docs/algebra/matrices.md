@@ -1,6 +1,6 @@
 # matrices
 
-lean: [`circulant.lean`](../../lean/pleccative/circulant.lean) · checks: `python/check_matrices.py`
+lean: [`circulant.lean`](../../tests/lean/pleccative/circulant.lean) · checks: `python/check_matrices.py`
 
 ## the claim
 

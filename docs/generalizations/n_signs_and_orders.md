@@ -1,6 +1,6 @@
 # n signs, and orders
 
-lean: [`order_and_n_signs.lean`](../../lean/pleccative/order_and_n_signs.lean), [`bit_widths.lean`](../../lean/pleccative/bit_widths.lean) · checks: `python/n_signs.py`, `python/n_sign_encoding.py`, [`gap/five_signs.g`](../../gap/five_signs.g)
+lean: [`order_and_n_signs.lean`](../../tests/lean/pleccative/order_and_n_signs.lean), [`bit_widths.lean`](../../tests/lean/pleccative/bit_widths.lean) · checks: `python/n_signs.py`, `python/n_sign_encoding.py`, [`tests/gap/five_signs.g`](../../tests/gap/five_signs.g)
 
 ## more than three signs
 
@@ -19,7 +19,7 @@ glue `n` rays at one zero, with the same rule: same ray adds, different rays fig
 
 ## five signs: the first time multiplication gets interesting
 
-for 5 signs there are 56 distributive multiplications with + as 1. up to relabelling the signs they're 6 different structures. gap's LOOPS package works out each one (`gap/five_signs.g`):
+for 5 signs there are 56 distributive multiplications with + as 1. up to relabelling the signs they're 6 different structures. gap's LOOPS package works out each one (`tests/gap/five_signs.g`):
 
 | # | labelled versions | symmetries | associative | commutative | powers well-defined | two-sided inverses |
 |---|---|---|---|---|---|---|

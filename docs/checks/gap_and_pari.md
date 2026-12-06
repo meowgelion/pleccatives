@@ -2,10 +2,10 @@
 
 these are two free computer algebra systems, the open-source counterparts of magma. they re-derive results from the rest of the repo with completely separate code. this isn't a replacement for the lean proofs. it's a second opinion from tools built by other people, for exactly this kind of math.
 
-## gap: [`gap/checks.g`](../../gap/checks.g)
+## gap: [`tests/gap/checks.g`](../../tests/gap/checks.g)
 
 ```
-gap -q gap/checks.g          # about 7 seconds
+gap -q tests/gap/checks.g          # about 7 seconds
 ```
 
 | check | matches |
@@ -21,9 +21,9 @@ gap -q gap/checks.g          # about 7 seconds
 | all 6 relabellings are symmetries of pleccative addition | `map_comb` |
 | associator theorem, sizes ≤ 4 | `assoc_iff` |
 
-and [`gap/five_signs.g`](../../gap/five_signs.g) goes through all 56 five-sign multiplications. it finds 6 classes and works out what each one satisfies (table in [n_signs_and_orders](../generalizations/n_signs_and_orders.md)): only the cyclic one is commutative, and one non-associative class still has well-defined powers.
+and [`tests/gap/five_signs.g`](../../tests/gap/five_signs.g) goes through all 56 five-sign multiplications. it finds 6 classes and works out what each one satisfies (table in [n_signs_and_orders](../generalizations/n_signs_and_orders.md)): only the cyclic one is commutative, and one non-associative class still has well-defined powers.
 
-and [`gap/models.g`](../../gap/models.g) redoes the [compendium model audit](compendium_models.md) and its fixes (K, V, the multivalued product including all 823 543 completions, D, H, I, R, O, the spiral grid). about 2 minutes, almost all of it the big search.
+and [`tests/gap/models.g`](../../tests/gap/models.g) redoes the [compendium model audit](compendium_models.md) and its fixes (K, V, the multivalued product including all 823 543 completions, D, H, I, R, O, the spiral grid). about 2 minutes, almost all of it the big search.
 
 ## pari/gp: [`python/check_pari.py`](../../python/check_pari.py)
 
@@ -43,14 +43,14 @@ pip install cypari2 && python3 python/check_pari.py
 | n signs fit b bits exactly ⟺ the order of 2 mod n divides b | now proved for 3, 5, 7, 15, 17 in `bit_widths.lean` |
 | a prime is `a² − ab + b²` (the plane norm of a pile on two rays) ⟺ p = 3 or p ≡ 1 mod 3 | new |
 
-and [`pari/models.gp`](../../pari/models.gp) is a plain gp script for the model audit: the spiral as actual complex numbers to 60 digits, model V on real laurent series, K's sign level as GF(4), H and I with rational sizes, D, R and O with irrational inputs.
+and [`tests/pari/models.gp`](../../tests/pari/models.gp) is a plain gp script for the model audit: the spiral as actual complex numbers to 60 digits, model V on real laurent series, K's sign level as GF(4), H and I with rational sizes, D, R and O with irrational inputs.
 
 ```
-gp -q pari/models.gp                     # with the gp binary
+gp -q tests/pari/models.gp                     # with the gp binary
 cd pari && python3 run.py models.gp      # without it (cypari2)
 ```
 
-the mathlib add-on has its own pair: [`gap/real_addons.g`](../../gap/real_addons.g) and [`pari/real_addons.gp`](../../pari/real_addons.gp) (see [real_sizes_and_the_axiom_list](../algebra/real_sizes_and_the_axiom_list.md)).
+the mathlib add-on has its own pair: [`tests/gap/real_addons.g`](../../tests/gap/real_addons.g) and [`tests/pari/real_addons.gp`](../../tests/pari/real_addons.gp) (see [real_sizes_and_the_axiom_list](../algebra/real_sizes_and_the_axiom_list.md)).
 
 ### the bit-width rule, explained
 

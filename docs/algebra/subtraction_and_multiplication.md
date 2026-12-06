@@ -1,6 +1,6 @@
 # subtraction and multiplication
 
-lean: [`questions.lean`](../../lean/pleccative/questions.lean), [`symmetry.lean`](../../lean/pleccative/symmetry.lean)
+lean: [`questions.lean`](../../tests/lean/pleccative/questions.lean), [`symmetry.lean`](../../tests/lean/pleccative/symmetry.lean)
 
 ## A) subtraction
 
@@ -62,7 +62,7 @@ Treat signs as rotations by thirds: `+` = 0, `|` = 1, `−` = 2, added mod 3, an
 - **it distributes over pleccative addition**: `x(y + z) = xy + xz` (`mul_comb`). That's free, because multiplying is just "relabel the rays, then stretch", and both of those are symmetries of the addition.
 - the price: `(−)(−) = |`, so ordinary negative numbers don't multiply like negatives anymore. `(−3)(−4) = |12`.
 
-This is also exactly how `1, ω, ω²` multiply in the complex plane (`unit_mul` in [`plane.lean`](../../lean/pleccative/plane.lean)), which fits nicely with the Plane model.
+This is also exactly how `1, ω, ω²` multiply in the complex plane (`unit_mul` in [`plane.lean`](../../tests/lean/pleccative/plane.lean)), which fits nicely with the Plane model.
 
 ### option 2: absorbing
 

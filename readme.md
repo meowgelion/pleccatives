@@ -42,6 +42,10 @@ after that: [all_results](docs/all_results.md) (the full list), [open_questions]
 
 ## how it's checked
 
-proofs are in lean 4: whole-number sizes in [`lean/`](lean/) with no libraries, real sizes with mathlib in [`lean_mathlib/`](lean_mathlib/). no `sorry`, standard axioms only. separately written python, c, gap and pari/gp code checks the same statements again, by brute force, exact fractions, 60-digit reals or a different language's own algebra. each check was also run against a deliberately broken statement, to make sure it can fail. latex can't check math, but a script makes sure every lean name the papers cite exists.
+proofs are in lean 4: whole-number sizes in [`tests/lean/`](tests/lean/) with no libraries, real sizes with mathlib in [`tests/lean_mathlib/`](tests/lean_mathlib/). no `sorry`, standard axioms only. separately written python, c, gap and pari/gp code checks the same statements again, by brute force, exact fractions, 60-digit reals or a different language's own algebra. each check was also run against a deliberately broken statement, to make sure it can fail. latex can't check math, but a script makes sure every lean name the papers cite exists.
 
 layout, how to run everything, git (it's sha-256) and the honesty section: [guide](docs/guide.md).
+
+## use it in code
+
+[pleccative-rs](https://github.com/meowgelion/pleccative-rs) is a rust crate with all of this: the numbers, piles and the ball, the thirds bit encoding, the hyperfield axiom checker, model K with polynomial roots, and tropical pleccatives. it's tested against this repo's c library and python research code.

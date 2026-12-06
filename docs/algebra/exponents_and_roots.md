@@ -1,6 +1,6 @@
 # exponents and roots
 
-lean: [`exponents.lean`](../../lean/pleccative/exponents.lean), [`parity.lean`](../../lean/pleccative/parity.lean), [`circulant.lean`](../../lean/pleccative/circulant.lean) · checks: `python/check_matrices.py`
+lean: [`exponents.lean`](../../tests/lean/pleccative/exponents.lean), [`parity.lean`](../../tests/lean/pleccative/parity.lean), [`circulant.lean`](../../tests/lean/pleccative/circulant.lean) · checks: `python/check_matrices.py`
 
 "2 to a pleccative power" can mean three different things. they give different answers, so it's worth keeping them apart.
 
