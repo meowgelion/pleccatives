@@ -1,6 +1,6 @@
 # calculus on the arms
 
-lean: [`calculus.lean`](../../lean_mathlib/pleccative_real/calculus.lean) · checks: `python/check_research.py`, `pari/research.gp`
+lean: [`calculus.lean`](../../tests/lean_mathlib/pleccative_real/calculus.lean) · checks: `python/check_research.py`, `tests/pari/research.gp`
 
 the compendium asks (Q001–Q005) whether you can integrate an arms-valued function. with hyperaddition the answer is yes, and it's natural.
 

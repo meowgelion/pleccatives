@@ -1,6 +1,6 @@
 # why addition can't be fixed (and what survives)
 
-lean: [`no_go.lean`](../../lean/pleccative/no_go.lean), [`parity.lean`](../../lean/pleccative/parity.lean)
+lean: [`no_go.lean`](../../tests/lean/pleccative/no_go.lean), [`parity.lean`](../../tests/lean/pleccative/parity.lean)
 
 ## the one-line obstruction
 

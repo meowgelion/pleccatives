@@ -5,7 +5,7 @@ The Arms is the default model: three rays `+`, `−`, `|` that all share one zer
 - same sign: `s·a + s·b = s·(a+b)`
 - different signs: the bigger size wins by the difference, and a tie gives 0
 
-lean: [`basic.lean`](../../lean/pleccative/basic.lean), [`normal.lean`](../../lean/pleccative/normal.lean)
+lean: [`basic.lean`](../../tests/lean/pleccative/basic.lean), [`normal.lean`](../../tests/lean/pleccative/normal.lean)
 
 ## stuff that just works
 
@@ -13,12 +13,12 @@ lean: [`basic.lean`](../../lean/pleccative/basic.lean), [`normal.lean`](../../le
 - **Commutative**: `x + y = y + x`. (`comb_comm`)
 - **Every number has an opposite**, in fact two of them: `+1 + (−1) = 0` and `+1 + |1 = 0`. (`two_inverses`)
 - **No cancelling**: `+1 + x = 0` has two solutions, so you can't "subtract +1 from both sides". (`not_cancellative`)
-- **Every relabelling of the rays is a symmetry.** Swap `+` and `|`, or rotate all three, and the addition table doesn't change. That's 6 symmetries, the full S₃. (`map_comb` in [`symmetry.lean`](../../lean/pleccative/symmetry.lean)) So `+` isn't special as far as addition is concerned. Only multiplication can single out a sign.
+- **Every relabelling of the rays is a symmetry.** Swap `+` and `|`, or rotate all three, and the addition table doesn't change. That's 6 symmetries, the full S₃. (`map_comb` in [`symmetry.lean`](../../tests/lean/pleccative/symmetry.lean)) So `+` isn't special as far as addition is concerned. Only multiplication can single out a sign.
 - **Scaling works**: multiplying every size by `k` respects addition. (`scale_comb`)
 
 ## any two rays are just the number line
 
-Pick two rays, say `+` and `|`. Read `+a` as the integer `a` and `|a` as `−a`. On those two rays, the pleccative addition turns into ordinary integer addition, and the reading is one-to-one. (`line_comb`, `line_inj` in [`assoc.lean`](../../lean/pleccative/assoc.lean))
+Pick two rays, say `+` and `|`. Read `+a` as the integer `a` and `|a` as `−a`. On those two rays, the pleccative addition turns into ordinary integer addition, and the reading is one-to-one. (`line_comb`, `line_inj` in [`assoc.lean`](../../tests/lean/pleccative/assoc.lean))
 
 So with two signs nothing new happens; you've got ℤ (or ℝ). Everything strange comes from having three.
 

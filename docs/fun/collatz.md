@@ -2,7 +2,7 @@
 
 short answer: no. the long answer is more fun, though, and there's a genuinely new collatz-type map in here.
 
-lean: [`collatz.lean`](../../lean/pleccative/collatz.lean) · checks: `python/collatz.py`
+lean: [`collatz.lean`](../../tests/lean/pleccative/collatz.lean) · checks: `python/collatz.py`
 
 ## the obvious version is two copies of the old problem
 

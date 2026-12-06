@@ -1,5 +1,5 @@
 /*
- * c cross-check for the real-size add-on (lean_mathlib/).
+ * c cross-check for the real-size add-on (tests/lean_mathlib/).
  *
  *   cc -O2 -Wall -Wextra -o real_check real_check.c && ./real_check
  *

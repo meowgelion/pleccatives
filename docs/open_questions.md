@@ -30,7 +30,7 @@ the ones still open come first, roughly in order of how much i want to know them
 
 ## answered
 
-- **real-number lean.** done with mathlib in `lean_mathlib/`: the associator theorem, the ball (no parity), Balance always reachable, sound and complete, the envelope is trivial. see [real_sizes_and_the_axiom_list](algebra/real_sizes_and_the_axiom_list.md).
+- **real-number lean.** done with mathlib in `tests/lean_mathlib/`: the associator theorem, the ball (no parity), Balance always reachable, sound and complete, the envelope is trivial. see [real_sizes_and_the_axiom_list](algebra/real_sizes_and_the_axiom_list.md).
 - **where do random bracketings land?** not near the edge. relative to the ball they end up near the center, because they stay near 0 while the ball grows. three numbers always hit the sphere. the left fold has a stationary law, Exp((k − 2)/k) for k signs. see [random_bracketings](hyperaddition/random_bracketings.md).
 - **calculus on the arms.** the integral is a ball of radius min(∫g₊, ∫g₋, ∫g|). a continuous function that never hits 0 stays on one ray, so its integral is a single number. see [calculus_on_the_arms](hyperaddition/calculus_on_the_arms.md).
 - **tropical pleccatives in general.** associative for all real sizes, with a closed form for any list. see [hyperfields_and_tropical](hyperfields/hyperfields_and_tropical.md).

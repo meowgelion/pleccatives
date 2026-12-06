@@ -1,6 +1,6 @@
 # polynomials over K
 
-lean: [`poly_k.lean`](../../lean_mathlib/pleccative_real/poly_k.lean) · checks: `python/check_poly_k.py`, `pari/poly_k.gp`, `gap/poly_k.g`
+lean: [`poly_k.lean`](../../tests/lean_mathlib/pleccative_real/poly_k.lean) · checks: `python/check_poly_k.py`, `tests/pari/poly_k.gp`, `tests/gap/poly_k.g`
 
 K is the pleccative hyperfield from [real_sizes_and_the_axiom_list](real_sizes_and_the_axiom_list.md): bigger size wins, equal sizes on different rays give the third ray, equal sizes on the same ray give anything smaller. signs multiply cyclically, sizes multiply. what do polynomials look like over it?
 

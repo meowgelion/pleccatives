@@ -32,12 +32,12 @@ names = sorted(n for n in tags if not n.endswith(".lean"))
 
 missing = []
 for f in files:
-    hits = [d for d, _, fs in os.walk(os.path.join(root, "lean")) if f in fs]
-    hits += [d for d, _, fs in os.walk(os.path.join(root, "lean_mathlib", "pleccative_real")) if f in fs]
+    hits = [d for d, _, fs in os.walk(os.path.join(root, "tests", "lean")) if f in fs]
+    hits += [d for d, _, fs in os.walk(os.path.join(root, "tests", "lean_mathlib", "pleccative_real")) if f in fs]
     if not hits:
         missing.append(f)
 
-probe = os.path.join(root, "lean_mathlib", "tag_probe.lean")
+probe = os.path.join(root, "tests", "lean_mathlib", "tag_probe.lean")
 with open(probe, "w") as out:
     out.write("import pleccative\nimport pleccative_real\nopen Lean Elab Command\n\n")
     out.write("elab \"#tags \" xs:ident* : command => do\n")
@@ -60,7 +60,7 @@ with open(probe, "w") as out:
     out.write("#tags " + " ".join(names) + "\n")
 
 env = dict(os.environ, PATH=os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"])
-res = subprocess.run(["lake", "env", "lean", "tag_probe.lean"], cwd=os.path.join(root, "lean_mathlib"),
+res = subprocess.run(["lake", "env", "lean", "tag_probe.lean"], cwd=os.path.join(root, "tests", "lean_mathlib"),
                      capture_output=True, text=True, env=env)
 os.remove(probe)
 if res.returncode != 0 and "missing" not in res.stdout:

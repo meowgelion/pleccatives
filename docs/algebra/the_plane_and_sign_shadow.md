@@ -1,6 +1,6 @@
 # the Plane, and the sign shadow
 
-lean: [`plane.lean`](../../lean/pleccative/plane.lean), [`sign_hypergroup.lean`](../../lean/pleccative/sign_hypergroup.lean)
+lean: [`plane.lean`](../../tests/lean/pleccative/plane.lean), [`sign_hypergroup.lean`](../../tests/lean/pleccative/sign_hypergroup.lean)
 
 ## the Plane
 

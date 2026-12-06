@@ -1,6 +1,6 @@
 # auditing the compendium's provisional models
 
-lean: [`models/`](../../lean/pleccative/models/) (one file per model, fixes in `model_fixes.lean` and `model_spiral.lean`) · gap: [`gap/models.g`](../../gap/models.g) · pari/gp: [`pari/models.gp`](../../pari/models.gp) · python: `python/check_models.py`, `python/check_spiral.py`
+lean: [`models/`](../../tests/lean/pleccative/models/) (one file per model, fixes in `model_fixes.lean` and `model_spiral.lean`) · gap: [`tests/gap/models.g`](../../tests/gap/models.g) · pari/gp: [`tests/pari/models.gp`](../../tests/pari/models.gp) · python: `python/check_models.py`, `python/check_spiral.py`
 
 the compendium lists a dozen alternative or half-finished models. each one was formalized exactly as written, with unstated cases left as "unspecified" instead of guessed. then the stated claims were checked, contradictions searched for, and the question asked: can any way of filling the gaps rescue what fails?
 
@@ -29,7 +29,7 @@ the compendium lists a dozen alternative or half-finished models. each one was f
 
 every model is proved in lean, then redone from scratch in gap (finite tables, exhaustive) and pari/gp (real, complex and series arithmetic). the three were written separately, so a mistake would have to happen the same way three times.
 
-| model | lean | gap (`gap/models.g`) | pari/gp (`pari/models.gp`) |
+| model | lean | gap (`tests/gap/models.g`) | pari/gp (`tests/pari/models.gp`) |
 |---|---|---|---|
 | R | the 4 counterexamples | the 4 counterexamples | still non-associative with √2 and π |
 | S | `no_completion_*` | (S is covered by lean + python) | (same) |

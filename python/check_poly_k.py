@@ -227,12 +227,12 @@ def gp_coef(c):
     return "0" if c is None else f"[{EXP[c[0]]},{c[1]}]"
 
 
-with open("../pari/poly_k_cases.gp", "w") as f:
+with open("../tests/pari/poly_k_cases.gp", "w") as f:
     f.write("\\\\ written by python/check_poly_k.py: [coefficients, root, multiplicity]\n")
     f.write("\\\\ a coefficient is 0 or [j, e] meaning w^j * 2^e\n")
     f.write("cases = [" + ", ".join(
         f"[[{','.join(gp_coef(c) for c in p)}], [{EXP[a[0]]},{a[1]}], {m}]" for p, a, m in cases) + "];\n")
-with open("../gap/poly_k_cases.g", "w") as f:
+with open("../tests/gap/poly_k_cases.g", "w") as f:
     f.write("# written by python/check_poly_k.py: [coefficients, root, multiplicity]\n")
     f.write("cases := [" + ",\n  ".join(
         f"[[{','.join(gp_coef(c) for c in p)}], [{EXP[a[0]]},{a[1]}], {m}]" for p, a, m in cases) + "];\n")

@@ -1,6 +1,6 @@
 # bits and bytes
 
-lean: [`bits.lean`](../../lean/pleccative/bits.lean) · c: [`plec.h`](../../c/plec.h), [`test.c`](../../c/test.c), [`bench.c`](../../c/bench.c)
+lean: [`bits.lean`](../../tests/lean/pleccative/bits.lean) · c: [`plec.h`](../../c/plec.h), [`test.c`](../../c/test.c), [`bench.c`](../../c/bench.c)
 
 goal: store pleccative integers in 8, 16, 32, 64 and 128 bits, keep the math fast, and never return garbage.
 

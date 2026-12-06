@@ -1,6 +1,6 @@
 # hyperaddition
 
-lean: [`hyper.lean`](../../lean/pleccative/hyper.lean), [`questions.lean`](../../lean/pleccative/questions.lean)
+lean: [`hyper.lean`](../../tests/lean/pleccative/hyper.lean), [`questions.lean`](../../tests/lean/pleccative/questions.lean)
 
 ## the idea
 

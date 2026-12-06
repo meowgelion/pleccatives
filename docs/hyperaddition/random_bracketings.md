@@ -1,6 +1,6 @@
 # where random bracketings land
 
-lean: [`bracketings.lean`](../../lean_mathlib/pleccative_real/bracketings.lean) · checks: `python/check_research.py`, `gap/research.g`, `pari/research.gp`, `c/research_check.c`
+lean: [`bracketings.lean`](../../tests/lean_mathlib/pleccative_real/bracketings.lean) · checks: `python/check_research.py`, `tests/gap/research.g`, `tests/pari/research.gp`, `c/research_check.c`
 
 the hypersum of a pile is a ball (radius = smallest total, center = Balance), and every bracketing lands somewhere in it. open question 4 asked where. i guessed "near the edge". that's wrong once there are more than a handful of numbers.
 

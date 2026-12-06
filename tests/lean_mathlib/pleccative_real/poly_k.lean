@@ -11,7 +11,7 @@
     three size-1 numbers +1, |1, −1 as roots.
 
   Multiplicities (Baker–Lorscheid) are studied numerically in python/check_poly_k.py
-  and pari/poly_k.gp against Gunn's theorem for tropical extensions.
+  and tests/pari/poly_k.gp against Gunn's theorem for tropical extensions.
 -/
 import pleccative_real.model_k
 
