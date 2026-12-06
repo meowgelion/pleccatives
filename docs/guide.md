@@ -9,7 +9,8 @@ paper/             pleccative.tex/.pdf: the 6-page paper. walkthrough.tex/.pdf: 
 docs/
   basics/          the_arms, why_addition_breaks
   hyperaddition/   hyperaddition, bracket_game, random_bracketings, calculus_on_the_arms
-  algebra/         subtraction_and_multiplication, multiplication_tables, exponents_and_roots,
+  algebra/         subtraction_and_multiplication, multiplication_tables, reciprocals_and_fractions,
+                   exponents_and_roots,
                    the_plane_and_sign_shadow, matrices, real_sizes_and_the_axiom_list,
                    polynomials_over_k
   hyperfields/     hyperfields_and_tropical
@@ -31,7 +32,7 @@ tests/             the proofs and the independent checks
       no_go.lean            no associative addition, minus collapses
       parity.lean           the envelope: parity is all that survives
       hyper.lean            hyperaddition: triangles, soundness, completeness, the ball
-      symmetry.lean         relabelling, scaling, cyclic multiplication distributes
+      symmetry.lean         relabelling, scaling, cyclic multiplication distributes, absorbing can't divide
       sign_hypergroup.lean  the sign shadow is an associative hypergroup
       plane.lean            eisenstein integers, piles → plane
       questions.lean        subtraction, Balance is unique, no group with (−)(−)=+
@@ -61,14 +62,15 @@ tests/             the proofs and the independent checks
       poly_k.lean           sums of many terms in K, roots of polynomials, x³ + 1
       bracketings.lean      three numbers land on the sphere; the fold's stationary rate
       calculus.lean         continuous + never 0 ⇒ one ray ⇒ single-valued integral
+      powers.lean           reciprocals, fractions, whole powers, n-th roots, no rational powers of |1
   gap/             checks.g (cross-checks), five_signs.g (the 6 five-sign multiplications), models.g (model audit),
-                   real_addons.g (the mathlib add-on), research.g, poly_k.g
-  pari/            models.gp (model audit), real_addons.gp (the add-on), research.gp, poly_k.gp,
+                   real_addons.g (the mathlib add-on), research.g, poly_k.g, powers.g
+  pari/            models.gp (model audit), real_addons.gp (the add-on), research.gp, poly_k.gp, powers.gp,
                    run.py (runs a .gp file through cypari2)
 c/                 plec.h (the library), test.c, bench.c, bench_results.txt, pyshim.c, real_check.c,
-                   research_check.c
+                   research_check.c, powers_check.c
 python/            arms.py (reference), check_*.py (incl. check_pari.py, check_real.py, check_tex_tags.py,
-                   check_poly_k.py, check_research.py),
+                   check_poly_k.py, check_research.py, check_powers.py),
                    variations.py, collatz.py,
                    n_signs.py, n_sign_encoding.py, bracket_game.py, make_figures.py
 figures/
@@ -98,11 +100,13 @@ python3 n_sign_encoding.py && python3 collatz.py 1000000 && python3 check_models
 
 python3 check_real.py && python3 check_tex_tags.py   # the add-on; the tag check needs tests/lean_mathlib built
 python3 check_poly_k.py && python3 check_research.py  # newer research (check_poly_k writes the cases for pari and gap)
+python3 check_powers.py                     # reciprocals, fractions, powers, roots
 cd c && cc -O2 -o real_check real_check.c && ./real_check
 cc -O2 -o research_check research_check.c -lm && ./research_check
+cc -O2 -o powers_check powers_check.c && ./powers_check
 
-cd tests/gap && for f in checks five_signs models real_addons research poly_k; do gap -q $f.g; done   # gap 4.12+
-cd tests/pari && for f in models real_addons research poly_k; do python3 run.py $f.gp; done   # or gp -q $f.gp
+cd tests/gap && for f in checks five_signs models real_addons research poly_k powers; do gap -q $f.g; done   # gap 4.12+
+cd tests/pari && for f in models real_addons research poly_k powers; do python3 run.py $f.gp; done   # or gp -q $f.gp
 
 cd paper && pdflatex pleccative.tex && pdflatex walkthrough.tex   # or upload paper/ to overleaf
 ```

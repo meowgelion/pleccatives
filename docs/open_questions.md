@@ -34,6 +34,7 @@ the ones still open come first, roughly in order of how much i want to know them
 - **where do random bracketings land?** not near the edge. relative to the ball they end up near the center, because they stay near 0 while the ball grows. three numbers always hit the sphere. the left fold has a stationary law, Exp((k − 2)/k) for k signs. see [random_bracketings](hyperaddition/random_bracketings.md).
 - **calculus on the arms.** the integral is a ball of radius min(∫g₊, ∫g₋, ∫g|). a continuous function that never hits 0 stays on one ray, so its integral is a single number. see [calculus_on_the_arms](hyperaddition/calculus_on_the_arms.md).
 - **tropical pleccatives in general.** associative for all real sizes, with a closed form for any list. see [hyperfields_and_tropical](hyperfields/hyperfields_and_tropical.md).
+- **exponents, reciprocals, roots, fractions.** with the cyclic product: one reciprocal each, fractions add by cross-multiplying, n-th roots are unique when 3 ∤ n and come in threes (positives only) when 3 | n, rational exponents need a denominator prime to 3. see [reciprocals_and_fractions](algebra/reciprocals_and_fractions.md) and [exponents_and_roots](algebra/exponents_and_roots.md).
 - **polynomials over K.** roots: sizes from the newton polygon, signs from the F₄ initial form. multiplicities agree with gunn's theorem on every case checked. see [polynomials_over_k](algebra/polynomials_over_k.md).
 
 if you solve one, open a PR or just tell me.
