@@ -9,6 +9,7 @@ a number is (sign, size) with size a Fraction >= 0, and size 0 always means
 multiplies sizes. the lean side is tests/lean_mathlib/pleccative_real/powers.lean.
 """
 import os
+import sys
 import random
 from fractions import Fraction as F
 from itertools import product
@@ -183,6 +184,86 @@ rats = [F(p, q) for p in range(-9, 10) for q in range(1, 10) if q % 3]
 ok(all(ssign_rat(s, r1 + r2) == smul(ssign_rat(s, r1), ssign_rat(s, r2))
        for s in SGN for r1 in rats[::3] for r2 in rats[::3]),
    "s^(r1 + r2) = s^r1 · s^r2 for denominators prime to 3")
+
+# ---------------------------------------------------------------------------
+# test vectors for the rust crate (pleccative-rs, tests/data/powers_vectors.txt):
+#   python3 check_powers.py vectors <file>
+def iroot(n, k):
+    """the exact k-th root of n, by bisection on integers (no floats)"""
+    lo, hi = 0, 1
+    while hi ** k <= n:
+        hi *= 2
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if mid ** k < n:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo if lo ** k == n else None
+
+
+def size_root(a, k):
+    p, q = iroot(a.numerator, k), iroot(a.denominator, k)
+    return None if p is None or q is None else F(p, q)
+
+
+def exact_roots(y, n):
+    """every x on the rays with x^n = y, sorted + | -, found by trying each sign"""
+    if n == 0:
+        return []
+    if y == ZERO:
+        return [ZERO]
+    r = size_root(y[1], n)
+    if r is None:
+        return []
+    return [of(s, r) for s in SGN if npow(of(s, r), n) == y]
+
+
+def ratio(x, p, q):
+    """x^(p/q): the q-th root of x^p, the positive one if there are three"""
+    from math import gcd
+    g = gcd(abs(p), q)
+    p, q = p // g, q // g
+    if x == ZERO and p < 0:
+        return None
+    y = zpow(x, p)
+    rs = exact_roots(y, q)
+    if len(rs) == 3:
+        rs = [r for r in rs if r[0] == "+"]
+    return rs[0] if rs else None
+
+
+def fmt(x):
+    if x is None:
+        return "none"
+    if x == ZERO:
+        return "0"
+    a = x[1]
+    return x[0] + (str(a.numerator) if a.denominator == 1 else f"{a.numerator}/{a.denominator}")
+
+
+if len(sys.argv) > 2 and sys.argv[1] == "vectors":
+    pool = sorted(set([ZERO] + [of(s, F(p, q)) for s in SGN for p in range(1, 9) for q in range(1, 6)]))
+    lines = ["# from pleccatives python/check_powers.py: op, inputs, then the expected answer"]
+    for x in pool:
+        lines.append(f"recip {fmt(x)} {fmt(recip(x) if x != ZERO else None)}")
+        for n in range(-4, 5):
+            lines.append(f"powi {fmt(x)} {n} {fmt(None if x == ZERO and n < 0 else zpow(x, n))}")
+        for y in pool[::3]:
+            lines.append(f"div {fmt(x)} {fmt(y)} {fmt(dv(x, y) if y != ZERO else None)}")
+    for s in SGN:
+        for b in [F(1), F(2), F(3), F(2, 3), F(1, 2)]:
+            for n in range(1, 10):
+                y = of(s, b ** n)
+                lines.append(f"roots {fmt(y)} {n} " + (",".join(fmt(r) for r in exact_roots(y, n)) or "-"))
+            for p in range(-6, 7):
+                for q in range(1, 7):
+                    x = of(s, b ** 6)
+                    lines.append(f"ratio {fmt(x)} {p} {q} {fmt(ratio(x, p, q))}")
+    lines.append(f"roots +2 2 -")
+    lines.append(f"roots |2 3 -")
+    open(sys.argv[2], "w").write("\n".join(lines) + "\n")
+    print(f"wrote {len(lines) - 1} vectors to {sys.argv[2]}")
 
 print()
 print("all good" if not fails else f"{fails} FAILED")
