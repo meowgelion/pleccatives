@@ -17,7 +17,7 @@ the compendium lists a dozen alternative or half-finished models. each one was f
 | **O** real pleccation | ✅ | ✅ | all 7 examples confirmed; outputs keep x's sign; two pleccations don't commute |
 | **H** hierarchical absorption | ⚠️ | ✅ associative / ❌ distributive (proved impossible) | addition is an ordered monoid. multiplication made **associative** by letting pleccatives win. **distributive is impossible** while ordinary numbers multiply normally |
 | **D** charged fusion | ❌ | ✅ | the reported `|6` is impossible. with the whole pile as the state, D doesn't depend on order and loses nothing |
-| **K** tripod hyperfield | ✅ | ✅ | a real hyperfield: the tropical version of F₄ |
+| **K** tripod hyperfield | ✅ | ✅ | a real hyperfield: the tropical version of F₄. proved for all real sizes ([real_sizes_and_the_axiom_list](../algebra/real_sizes_and_the_axiom_list.md)) |
 | **V** six-sign valued | ✅ | ✅ | a real hyperfield with an honest −1 |
 | **I** indeterminate pole | ⚠️ | ✅ | `i·r` = the uncertainty. report a pile as Balance + i·(smallest total). matches the stipulation exactly, order-free, and compatible with rotating and scaling |
 | **multivalued product** | ⚠️ | ✅ three routes | weak associativity (16 tables, the best possible with + as 1), or drop + as 1 (strict, but degenerate), or set `H(|,−) = {+}` (= cyclic, strict) |
@@ -36,7 +36,7 @@ every model is proved in lean, then redone from scratch in gap (finite tables, e
 | O | 7 examples, non-commuting | 7 examples, non-commuting | the jump at x = b with 40-digit offsets |
 | H fix | `h_mul_assoc`, `h_no_distributive` | associative and commutative on 13 elements, the distributivity counterexample | associative with rational sizes, 2000 random triples |
 | D fix | `six_impossible`, `d_order_free` | every reachable answer of (5, 4, 10) | same, recomputed |
-| K | `kmem`, `associative_upto2` | associative, reversible, unique negatives (sizes ≤ 4); sign level = GF(4) via `Z(4)` | sign level = GF(4) via `ffgen` |
+| K | `kmem`, `associative_upto2`; all real sizes: `k_field` (mathlib) | associative, reversible, unique negatives (sizes ≤ 4); sign level = GF(4) via `Z(4)` | sign level = GF(4) via `ffgen` |
 | V | `v6` hyperfield laws | all laws on 7 elements; sign group is C6 | signs of real laurent series: products multiply, sums land in the table, cancellation hits all 6 signs |
 | I fix | `i_stipulation`, `i_two_signs`, `i_rotate`, `i_scale` | the same four, integer piles | the same with rational piles and scalings |
 | multivalued | `route2`, `route3`, `cyclic_sets` | 49 → 0 strict / 16 weak, all 823 543 completions → 49 strict, the cyclic route | (finite, so gap's job) |

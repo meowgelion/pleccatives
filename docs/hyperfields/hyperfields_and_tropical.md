@@ -67,3 +67,5 @@ there are two natural ways to fill in the tie between `s·a` and `t·a` (`s ≠ 
 general proof sketch: let `m` be the biggest size among `x, y, z`. both bracketings come out to the same thing. if all the size-`m` inputs share a ray, the answer is just that number. otherwise it's those size-`m` numbers plus everything smaller than `m`. the "everything smaller" swallows anything the smaller inputs could add.
 
 this is the *tropical extension* of the sign shadow by the ordered group of sizes. it's the same construction as the signed tropical hyperfield, just with three signs. so there is an associative "pleccative addition", as long as you're tropical about it.
+
+compendium model K is the other natural tie rule (a tie between different rays goes to the *third* ray). it's a full hyperfield, proved for every real size in `lean_mathlib/`, along with the one axiom list that K, V and F₄ all satisfy. see [real_sizes_and_the_axiom_list](../algebra/real_sizes_and_the_axiom_list.md).

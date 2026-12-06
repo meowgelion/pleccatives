@@ -212,7 +212,7 @@ S & No completion of the unspecified cases is associative, distributive, or has 
 O & Well defined; examples confirmed; pleccations do not commute in general. \lean{model\_o} \\
 H & Addition is an ordered commutative monoid; the stated multiplication fails under every completion. Letting pleccatives absorb gives an associative product \lean{h\_mul\_assoc}, but no product that is ordinary on reals distributes \lean{h\_no\_distributive}. \\
 D & The reported value $\plec6$ for $+5,-4,\plec{10}$ lies outside the hypersum $\{\plec1,\plec3,\plec5,\plec7,\plec9\}$ \lean{six\_impossible}. Fix: take the pile as the state; it is order-free \lean{d\_order\_free}. \\
-K & A hyperfield: the tropical extension of $\mathbb{F}_4$ (each element its own negative). \lean{model\_k} \\
+K & A hyperfield: the tropical extension of $\mathbb{F}_4$ (each element its own negative), proved for all real sizes. \lean{model\_k, k\_field} \\
 V & A hyperfield with six signs and a genuine $-1$. \lean{model\_v} \\
 I & The ternary rule $(+r,-r,\plec r)\mapsto ir$ is incompatible with invariance under three-way cancellation \lean{no\_invariant\_i\_rule}. Fix: read $ir$ as uncertainty, reporting $(\text{Balance}, i\cdot S)$; it meets the stipulation and commutes with rotation and scaling. \lean{i\_stipulation, i\_rotate, i\_scale} \\
 mult.-valued & With $+$ as identity: $49$ completions, none strictly associative, $16$ weakly associative \lean{completions}. Dropping the identity or setting $H(\pl,-)=\{+\}$ (cyclic) restores strict associativity. \lean{route2, route3} \\
@@ -223,7 +223,7 @@ spiral & If $\plec a\cdot\plec b=\plec{(ab)}$ in $\C$ then $\plec1=1$ \lean{spir
 
 \section{Verification}
 
-All Lean statements are in core Lean~4 (no Mathlib) with integer sizes. They use only the standard axioms and contain no \texttt{sorry}. Statements marked ``checked'' are verified by brute force or high-precision numerics (Python), and the group- and number-theoretic counts are reproduced independently in GAP (with the LOOPS package) and PARI/GP. The model audit of Section~\ref{sec:audit} and its fixes are checked three times: in Lean, exhaustively in GAP (\texttt{gap/models.g}), and numerically in PARI/GP (\texttt{pari/models.gp}: the spiral to 60 digits, model V on real Laurent series, the sign level of K as $\mathbb{F}_4$). The real-number versions of the hyperaddition results follow from the same linear algebra without the parity conditions; those proofs are on paper only.
+The Lean statements cited in this paper are in core Lean~4 (no Mathlib) with integer sizes. They use only the standard axioms and contain no \texttt{sorry}. Statements marked ``checked'' are verified by brute force or high-precision numerics (Python), and the group- and number-theoretic counts are reproduced independently in GAP (with the LOOPS package) and PARI/GP. The model audit of Section~\ref{sec:audit} and its fixes are checked three times: in Lean, exhaustively in GAP (\texttt{gap/models.g}), and numerically in PARI/GP (\texttt{pari/models.gp}: the spiral to 60 digits, model V on real Laurent series, the sign level of K as $\mathbb{F}_4$). The real-number versions, without the parity conditions, are proved separately with Mathlib in \texttt{lean\_mathlib/}, together with the axiom list of a pleccative hyperfield and its examples; see the companion \emph{Pleccative Algebra from the Axioms Up} (\texttt{paper/walkthrough.pdf}).
 
 \begin{thebibliography}{9}
 \bibitem{bb} M.~Baker, N.~Bowler, \emph{Matroids over partial hyperstructures}, Adv.\ Math.\ (2019); arXiv:1709.09707.

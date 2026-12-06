@@ -50,6 +50,8 @@ gp -q pari/models.gp                     # with the gp binary
 cd pari && python3 run.py models.gp      # without it (cypari2)
 ```
 
+the mathlib add-on has its own pair: [`gap/real_addons.g`](../../gap/real_addons.g) and [`pari/real_addons.gp`](../../pari/real_addons.gp) (see [real_sizes_and_the_axiom_list](../algebra/real_sizes_and_the_axiom_list.md)).
+
 ### the bit-width rule, explained
 
 `n` divides `2ᵇ − 1` exactly when 2 "comes back to 1" mod n within b steps. that's when the multiplicative order of 2 mod n divides b. the orders:
