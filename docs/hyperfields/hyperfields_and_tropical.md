@@ -64,7 +64,9 @@ there are two natural ways to fill in the tie between `s·a` and `t·a` (`s ≠ 
 - **naive**: you get `s·a`, `t·a`, or anything smaller on rays `s` or `t`. this is **not associative** (the kernel finds a counterexample in `tropical.lean`).
 - **tropical pleccatives**: you get `s·a`, `t·a`, or anything smaller **on any ray**. this one **is associative**. the kernel checks every triple with sizes ≤ 3 (`tropical_assoc_upto3`), and python checks sizes ≤ 7.
 
-general proof sketch: let `m` be the biggest size among `x, y, z`. both bracketings come out to the same thing. if all the size-`m` inputs share a ray, the answer is just that number. otherwise it's those size-`m` numbers plus everything smaller than `m`. the "everything smaller" swallows anything the smaller inputs could add.
+**proved for every real size** in [`lean_mathlib/pleccative_real/tropical.lean`](../../lean_mathlib/pleccative_real/tropical.lean) (`t_assoc`). in fact it gets a closed form for any list (`tsum_iff`): let `m` be the biggest size. if all the size-`m` inputs share a ray, the answer is just that number. otherwise it's those size-`m` numbers plus everything smaller than `m`. that description doesn't care about order, so brackets can't matter.
+
+and here's the twist: **+1 cancels both −1 and |1** (`two_cancellers`), which is exactly what the arms wanted, and it's associative. the price is unique negatives. so it can't be a hyperfield, and by `turn_never_cancels` no pleccative hyperfield can have this addition (`not_a_hyperfield`). it's an associative, commutative hyperaddition where every nonzero number has exactly two cancellers.
 
 this is the *tropical extension* of the sign shadow by the ordered group of sizes. it's the same construction as the signed tropical hyperfield, just with three signs. so there is an associative "pleccative addition", as long as you're tropical about it.
 

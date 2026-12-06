@@ -10,3 +10,4 @@ paper/*.log
 paper/*.out
 lean_mathlib/.lake/
 c/real_check
+c/research_check
