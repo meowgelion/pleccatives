@@ -8,3 +8,5 @@ c/test_*
 paper/*.aux
 paper/*.log
 paper/*.out
+lean_mathlib/.lake/
+c/real_check

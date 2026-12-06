@@ -18,7 +18,7 @@ Things I'd like to know, roughly in order of how much I want to know them.
 
 8. **Pleccative matroids.** Tracts need a unique negative. Is "the three Plücker products form a triangle" a good replacement? See [hyperfields_and_tropical](hyperfields/hyperfields_and_tropical.md).
 
-9. **Tropical pleccatives, in general.** Associativity is kernel-checked up to size 3 and argued on paper in general. A full Lean proof would be nice, and so would tropical pleccative polynomials.
+9. **Tropical pleccatives, in general.** Associativity is kernel-checked up to size 3 and argued on paper in general. Model K, a close cousin (ties go to the third ray instead), is now proved associative for all real sizes in `lean_mathlib/model_k.lean`, by showing both bracketings equal a symmetric three-term sum. The same trick should work here. Tropical pleccative polynomials are still open.
 
 10. **Order-3 trig.** Addition formulas for the three parts of `exp(t·p)`, and the geometry of the surface `a³ + b³ + c³ − 3abc = 1`. See [ideas](ideas.md).
 

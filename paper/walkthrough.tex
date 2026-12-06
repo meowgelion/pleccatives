@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\pl}{\mathbin{|}}
+\newcommand{\plec}[1]{{\mid}#1}
+\newcommand{\comb}{\odot}
+\newcommand{\hplus}{\boxplus}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+% every \lean{} tag is checked to exist by python/check_tex_tags.py
+\newcommand{\lean}[1]{\hfill{\footnotesize\textcolor{black!55}{[Lean: \texttt{#1}]}}}
+
+\title{Pleccative Algebra from the Axioms Up}
+\author{the pleccative repo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is a walkthrough of what can and can't be done with a third sign, written so each step rests on the ones before it. We start from the bare definition, prove exactly where ordinary addition breaks, show that no associative repair keeps the pleccative cancellation rule, and build the structures that do work: hyperaddition on piles, and a single axiom list, the \emph{pleccative hyperfield}, with three verified examples. Sizes are real numbers throughout. Every result carries the name of the Lean~4 declaration that proves it: names starting \texttt{pleccative\_real} are in the Mathlib add-on (real sizes), the others are in the core package (whole-number sizes). A script checks that every name cited here exists.
+\end{abstract}
+
+\tableofcontents
+
+\section{Numbers on three arms}
+
+\begin{definition}
+There are three \emph{signs}: $+$, $-$ and the pleccative sign $\pl$. A \emph{number} is a sign together with a size $r \ge 0$, written $+r$, $-r$, $\plec{r}$. All numbers of size $0$ are the same number, $0$.
+\lean{pleccative\_real.of, pleccative\_real.valid}
+\end{definition}
+
+Picture three rays glued at a common origin. The size is the distance from the origin, and the sign says which ray. With whole-number sizes this is the core package's \texttt{arms} type; with real sizes it is a pair $(s, r)$ in normal form (size $0$ always carries the sign $+$).
+\lean{pleccative.arms}
+
+\section{Combining two numbers}
+
+\begin{definition}
+The combination $x \comb y$ of two numbers: on the same ray the sizes add; on different rays the larger size wins by the difference, and equal sizes cancel to $0$.
+\lean{pleccative\_real.comb}
+\end{definition}
+
+\begin{proposition}\label{prop:basic}
+For all numbers $x, y$ and sizes $a, b \ge 0$:
+\begin{enumerate}[nosep]
+\item $x \comb y = y \comb x$, and $0 \comb x = x$;
+\item $s a \comb s b = s(a+b)$ for any sign $s$;
+\item $s a \comb t a = 0$ whenever $s \ne t$;
+\item $x \comb y$ is again a number in normal form.
+\end{enumerate}
+\lean{pleccative\_real.comb\_comm, pleccative\_real.zero\_comb, pleccative\_real.of\_add, pleccative\_real.of\_cancel, pleccative\_real.valid\_comb}
+\end{proposition}
+
+Item 3 is the whole story. The number $+1$ is cancelled by $-1$ \emph{and} by $\plec1$, and those are different numbers.
+\lean{pleccative.arms.two\_inverses}
+
+\begin{lemma}[closed form]
+For $a, b \ge 0$,
+\[ s a \comb t b = \begin{cases} s(a+b) & s = t,\\ s(a-b) & s \ne t,\ b \le a,\\ t(b-a) & s \ne t,\ a < b.\end{cases} \]
+\lean{pleccative\_real.comb\_of}
+\end{lemma}
+
+\section{Exactly when brackets matter}
+
+\begin{theorem}[associator theorem]\label{thm:assoc}
+For signs $s,t,u$ and sizes $a,b,c \ge 0$,
+\[ (sa \comb tb) \comb uc = sa \comb (tb \comb uc) \]
+fails exactly when $s,t,u$ are three different signs, $a,b,c > 0$, and $b < a + c$.
+\lean{pleccative\_real.assoc\_of, pleccative\_real.assoc\_iff}
+\end{theorem}
+
+The same statement holds word for word for whole-number sizes.
+\lean{arms.assoc\_of, arms.assoc\_iff}
+
+\begin{example}
+$(+\tfrac12 \comb -\tfrac12) \comb \plec{\tfrac12} = \plec{\tfrac12}$ but $+\tfrac12 \comb (-\tfrac12 \comb \plec{\tfrac12}) = +\tfrac12$.
+\lean{pleccative\_real.not\_assoc\_half}
+\end{example}
+
+\begin{proof}[Why]
+Any two rays glued at $0$ form an ordinary number line, and there $\comb$ is ordinary addition. So brackets can only matter when all three rays appear. When they do, the middle number either beats both outer ones (and the two sides agree) or it doesn't, and then which outer number it cancels first decides the answer.
+\end{proof}
+
+\section{No associative repair}
+
+\begin{theorem}\label{thm:nogo}
+There is no associative operation with identity $0$ in which $+1$ cancels against both $-1$ and $\plec1$.
+\lean{pleccative.no\_assoc\_addition, pleccative\_real.no\_assoc\_addition}
+\end{theorem}
+
+\begin{proof}
+In anything associative with an identity, inverses are unique: if $q p = 1$ and $p n = 1$, then $q = q(pn) = (qp)n = n$. Taking $p = +1$, $q = \plec1$, $n = -1$ would force $\plec1 = -1$.
+\end{proof}
+
+So something has to give. One way to see how much is lost is to ask what an associative ``shadow'' of $\comb$ can remember.
+
+\begin{theorem}[envelope]
+Let $f$ be a map from numbers into a monoid with $f(0) = 1$ and $f(x \comb y) = f(x) f(y)$.
+\begin{enumerate}[nosep]
+\item With whole-number sizes, $f(x)$ depends only on whether the size of $x$ is even or odd.
+\item With real sizes, $f$ is constant: $f(x) = 1$ for every $x$.
+\end{enumerate}
+\lean{pleccative.envelope, pleccative\_real.envelope\_trivial}
+\end{theorem}
+
+\begin{proof}[Proof of 2]
+For a fixed size $a$, the three numbers $+a, -a, \plec a$ pairwise cancel, so their images pairwise multiply to $1$. They commute (because $\comb$ does), so uniqueness of inverses makes all three equal to some $g$ with $g^2 = 1$. But $+a = +\tfrac a2 \comb +\tfrac a2$, so $g = g'^2 = 1$, where $g'$ is the common image at size $a/2$.
+\end{proof}
+
+Over the reals the parity invariant disappears because every size can be halved. No associative structure sees anything at all.
+
+\section{Hyperaddition: piles instead of pairs}
+
+Since brackets matter, stop choosing them. Put everything on a \emph{pile} and keep one running total per ray.
+
+\begin{definition}
+A pile is a triple of totals $(P, N, Q) \ge 0$. The pile can \emph{become} $x$ if it is $x$ plus some cancellations: there are $u, v, w \ge 0$ (cancelled between $+/-$, $+/\pl$, $-/\pl$) with
+\[ (P, N, Q) = \mathrm{raw}(x) + (u + v,\ u + w,\ v + w). \]
+The \emph{hypersum} of a pile is the set of everything it can become.
+\lean{pleccative\_real.in\_hyper}
+\end{definition}
+
+\begin{theorem}[triangle test]
+A pile can become $+r$ (with $0 \le r$) iff $r \le P$ and $P - r, N, Q$ are the sides of a (possibly flat) triangle. Likewise for the other rays. In particular the pile can vanish completely iff $P, N, Q$ form a triangle.
+\lean{pleccative\_real.hyper\_pos\_iff, pleccative\_real.zero\_in\_hyper\_iff}
+\end{theorem}
+
+With whole-number sizes the same holds with one extra condition: the perimeter must be even.
+\lean{pleccative.hyper\_pos\_iff, pleccative.zero\_in\_hyper\_iff}
+
+Measure distance on the three rays as on a tree: along a ray it is the difference of sizes, across rays it is the sum (you walk through $0$).
+
+\begin{theorem}[the hypersum is a ball]\label{thm:ball}
+Order the rays so that $P \ge N \ge Q$. Then the hypersum is exactly the closed ball of radius $Q$, the smallest total, around $+(P - N)$.
+\lean{pleccative\_real.hyper\_ball}
+\end{theorem}
+
+With whole-number sizes it is the same ball, but only the points at distance $\equiv Q \pmod 2$ from the center are reachable.
+\lean{pleccative.hyper\_ball}
+
+\begin{definition}
+\emph{Balance}: subtract the smallest total $m$ from all three, then combine what is left: $\mathrm{Bal}(P,N,Q) = (+(P-m) \comb -(N-m)) \comb \plec(Q-m)$. One of the three is $0$, so there are no bracket issues.
+\lean{pleccative\_real.balance}
+\end{definition}
+
+\begin{theorem}
+The following hold.
+\begin{enumerate}[nosep]
+\item With real sizes, Balance is always in the hypersum. It is the center of the ball.
+\item With whole-number sizes, it is in the hypersum iff the smallest total is even.
+\item Balance is the only single-valued rule that looks only at the totals, ignores an equal amount taken off all three, and gives the ordinary answer when some sign is missing.
+\end{enumerate}
+\lean{pleccative\_real.balance\_in\_hyper, pleccative.balance\_iff, pleccative\_real.balance\_unique}
+\end{theorem}
+
+\begin{theorem}[sound and complete]
+Every way of bracketing a list of numbers gives an answer in the hypersum of its totals. Conversely, every point of the hypersum is the value of some bracketing of a list with those totals.
+\lean{pleccative\_real.sound, pleccative\_real.complete}
+\end{theorem}
+
+So the hypersum is exactly the set of answers that ``some order of operations'' can produce. Over whole numbers the converse needs numbers to be split into units first.
+\lean{pleccative.sound, pleccative.complete}
+
+\section{Subtraction and sign multiplication}
+
+Subtraction ``$a - b$'' should be a number $x$ with $b \comb x = a$. That is set-valued: $\plec2 - \plec1 = \{\plec1\}$, but $\plec1 - \plec2 = \{+1, -1\}$. No single-valued subtraction can always pick a valid difference and also treat $+$ and $-$ the same way, because for $\plec1 - \plec2$ it would have to choose between $+1$ and $-1$.
+\lean{plec2\_sub\_plec1, plec1\_sub\_plec2, no\_fair\_subtraction}
+
+For multiplying signs, the tables that distribute over $\comb$ are exactly the Latin squares, and once $+$ acts as $1$ only the cyclic table remains: $\pl \cdot \pl = -$, $\pl \cdot - = +$, $- \cdot - = \pl$.
+\lean{dist\_iff\_latin, cyclic\_unique}
+In the cyclic table the sign called ``$-$'' squares to $\pl$, not to $+$. A sign that squares to $1$ inside a cyclic group of order $3$ must be $1$ itself.
+\lean{minus\_collapses}
+
+\section{One axiom list: the pleccative hyperfield}
+
+Ordinary addition can't be repaired (Theorem~\ref{thm:nogo}), but \emph{multivalued} addition can be associative. This is the axiom list.
+
+\begin{definition}
+A \emph{pleccative hyperfield} is a set $H$ with elements $0, 1$, a multivalued addition $x \hplus y \subseteq H$, a multiplication, a negation $x \mapsto -x$, and a \emph{turn} $w$, such that:
+\begin{enumerate}[nosep]
+\item $x \hplus y = y \hplus x$, and $(x \hplus y) \hplus z = x \hplus (y \hplus z)$ as sets;
+\item $0 \hplus x = \{x\}$;
+\item $0 \in x \hplus y$ iff $y = -x$ (negatives exist and are unique);
+\item $z \in x \hplus y$ implies $y \in z \hplus (-x)$ (reversibility);
+\item multiplication is associative and commutative with identity $1$, $0 \cdot x = 0$, $0 \ne 1$, and every $x \ne 0$ has an inverse;
+\item $t \in x \hplus y$ implies $at \in ax \hplus ay$ (distributivity);
+\item $w^3 = 1$ and $w \ne 1$.
+\end{enumerate}
+The three rays through $x$ are $x$, $wx$, $w^2 x$.
+\lean{pleccative\_real.plec\_hyperfield}
+\end{definition}
+
+Items 1--6 say $H$ is a hyperfield in the sense of Krasner, Viro and Baker--Bowler. (Because of inverses, the inclusion in item 6 already gives the usual set equality $a(x \hplus y) = ax \hplus ay$.) Item 7 is the pleccative part.
+
+\begin{theorem}[true in every pleccative hyperfield]\label{thm:general}
+The following hold.
+\begin{enumerate}[nosep]
+\item $(-1)(-1) = 1$ and $-x = (-1)x$.
+\item $1, w, w^2$ are distinct.
+\item \textbf{The turn never cancels $1$}: $0 \notin 1 \hplus w$ and $0 \notin 1 \hplus w^2$.
+\item Either $-1 = 1$, or $-1 \notin \{1, w, w^2\}$. In the second case $\pm 1, \pm w, \pm w^2$ are six distinct elements.
+\end{enumerate}
+\lean{neg\_one\_mul\_self, neg\_eq\_neg\_one\_mul, three\_turns\_distinct, turn\_never\_cancels, minus\_is\_one\_or\_new, six\_signs}
+\end{theorem}
+
+\begin{proof}[Proof of 3]
+If $w = -1$ then $w^2 = (-1)^2 = 1$, contradicting item 2. If $w^2 = -1$ then $w^4 = 1$, but $w^4 = w$ because $w^3 = 1$, so $w = 1$.
+\end{proof}
+
+Read against the original stipulations, Theorem~\ref{thm:general}(3) says that in any of these structures $+1$ cannot cancel $\plec1$. The defining pleccative wish, ``$+1$ has two cancellers'', is exactly what a hyperfield has to give up. Item 4 says there are two ways to do it.
+
+\subsection{Three examples}
+
+\begin{theorem}
+Each of the following is a pleccative hyperfield.
+\begin{enumerate}[nosep]
+\item $\F_4$, the field with four elements: $0$ and the three signs, $s + s = 0$, two different signs add to the third. Here $-1 = 1$.
+\item $V$, the seven-element sign hyperfield $\{0\} \cup \{\pm w^j\}$: signs at different angles can add to either one, opposite signs can add to anything, equal signs stay put. Here $-1$ is a genuine fourth sign and there are six signs.
+\item $K$, with real sizes: an element is $0$ or a sign with a size $r > 0$. The bigger size wins; equal sizes on different rays give the third ray at that size; equal sizes on the same ray give $0$ or anything strictly smaller. Signs multiply cyclically and sizes multiply. Here $-1 = 1$: every element is its own negative.
+\end{enumerate}
+\lean{f4\_field, v\_field, k\_field}
+\end{theorem}
+
+The finite ones are checked by the Lean kernel case by case. For $K$ the hard part is associativity of the multivalued addition for all real sizes, which comes from one lemma.
+
+\begin{lemma}[three-term sum]
+In $K$, $(x \hplus y) \hplus z$ is described by: let $m$ be the largest size among $x, y, z$ and add up, in $\F_4$, the signs of those that reach size $m$. If the total is a sign $s$, the result is $\{s m\}$. If it is $0$, the result is everything of size less than $m$ (and $\{0\}$ if $m = 0$). This description is symmetric in $x, y, z$, so both bracketings agree.
+\lean{pleccative\_real.lhs\_iff, pleccative\_real.k3\_rot, pleccative\_real.k\_assoc}
+\end{lemma}
+
+\begin{remark}
+Each structure keeps most of the original wishes and gives up exactly one.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+structure & $+1$ cancels & assoc. & the price \\ \midrule
+the arms with $\comb$ & $-1$ and $\plec1$ & no (Thm.~\ref{thm:assoc}) & associativity \\
+$K$, $\F_4$ & $+1$ itself only & yes & minus is plus \\
+$V$ & a fourth sign $-1$ only & yes & six signs, not three \\ \bottomrule
+\end{tabular}
+\end{center}
+\end{remark}
+
+\section{Reporting a pile as one value}
+
+Hyperaddition answers with a set. If a single report is wanted, the ball gives a natural one: its center and its radius.
+
+\begin{definition}
+For a pile $p$, report $\mathrm{I}(p) = (\mathrm{Bal}(p),\ i \cdot \min(P, N, Q))$. The $i$ part is the amount that cancelled three ways and could have gone anywhere.
+\lean{pleccative\_real.icomb}
+\end{definition}
+
+\begin{theorem}
+The following hold.
+\begin{enumerate}[nosep]
+\item $+r, -r, \plec r$ together give $(0,\ i r)$.
+\item With a sign missing, $\mathrm{I}$ is ordinary addition with no $i$ part.
+\item Rotating the rays of the pile rotates the answer and leaves the $i$ part alone.
+\item Scaling the pile by any real $k > 0$ scales both parts by $k$.
+\end{enumerate}
+\lean{pleccative\_real.i\_stipulation, pleccative\_real.i\_two\_signs, pleccative\_real.i\_rotate, pleccative\_real.i\_scale}
+\end{theorem}
+
+\section{How this was checked}
+
+Every theorem above is proved in Lean~4. The core package uses no libraries and whole-number sizes. The add-on in \texttt{lean\_mathlib/} uses Mathlib and real sizes. Neither contains \texttt{sorry}, and the main results depend only on Lean's standard axioms. Independently written programs then check the same statements again:
+\begin{itemize}[nosep]
+\item \texttt{python/check\_real.py}: exact fractions, random and exhaustive grids;
+\item \texttt{gap/real\_addons.g}: GAP with rational sizes and its own $\mathrm{GF}(4)$;
+\item \texttt{pari/real\_addons.gp}: PARI/GP with rationals and with 60-digit reals;
+\item \texttt{c/real\_check.c}: every triple on a dyadic grid, which doubles store exactly;
+\item \texttt{python/check\_tex\_tags.py}: every \texttt{[Lean: \dots]} tag in this document names a declaration that exists.
+\end{itemize}
+Each check was also run with a deliberately wrong statement, and each one failed, so none of them passes vacuously. \LaTeX{} itself checks nothing. The proofs are in Lean, and the tag checker only makes sure this document points at them correctly.
+
+\end{document}

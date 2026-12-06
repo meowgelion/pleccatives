@@ -3,7 +3,7 @@
 
   Plain Lean 4, no Mathlib, so anyone can build it in a minute.
   Magnitudes are natural numbers here (the "integer arms"). The real-number
-  versions of the same statements are argued on paper in the docs folder;
+  versions of the same statements are proved in `lean_mathlib/` (with Mathlib);
   everything in this file is linear arithmetic, so `omega` does the heavy lifting.
 
   Encoding: `ray s k` means the number on ray `s` with magnitude `k + 1`.
