@@ -49,4 +49,6 @@ layout, how to run everything, git (it's sha-256) and the honesty section: [guid
 
 ## use it in code
 
-[pleccative-rs](https://github.com/meowgelion/pleccative-rs) is a rust crate with all of this: the numbers, piles and the ball, the thirds bit encoding, the hyperfield axiom checker, model K with polynomial roots, and tropical pleccatives. it's tested against this repo's c library and python research code.
+[pleccative-rs](https://github.com/meowgelion/pleccative-rs) is a rust crate with all of this: the numbers, piles and the ball, fractions, powers and roots, the thirds bit encoding, the hyperfield axiom checker, model K with polynomial roots, and tropical pleccatives. it's tested against this repo's c library and python research code.
+
+[pleccative-calculator](https://github.com/meowgelion/pleccative-calculator) is a desktop calculator built on it: exact fractions, set-valued answers (`|1 ⊖ |2 = ±1`, three cube roots), and a tab that shows what every bracketing gives.

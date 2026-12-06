@@ -100,7 +100,7 @@ python3 n_sign_encoding.py && python3 collatz.py 1000000 && python3 check_models
 
 python3 check_real.py && python3 check_tex_tags.py   # the add-on; the tag check needs tests/lean_mathlib built
 python3 check_poly_k.py && python3 check_research.py  # newer research (check_poly_k writes the cases for pari and gap)
-python3 check_powers.py                     # reciprocals, fractions, powers, roots
+python3 check_powers.py                     # reciprocals, fractions, powers, roots (add "vectors FILE" to write the rust test vectors)
 cd c && cc -O2 -o real_check real_check.c && ./real_check
 cc -O2 -o research_check research_check.c -lm && ./research_check
 cc -O2 -o powers_check powers_check.c && ./powers_check
@@ -116,8 +116,8 @@ cd paper && pdflatex pleccative.tex && pdflatex walkthrough.tex   # or upload pa
 the repo uses sha-256 object ids (not the old sha-1). you need git 2.29 or newer, and 2.42+ is better.
 
 ```
-git clone https://github.com/meowgelion/c-pleccatives
-cd c-pleccatives
+git clone https://github.com/meowgelion/pleccatives
+cd pleccatives
 git rev-parse --show-object-format   # sha256
 ```
 
