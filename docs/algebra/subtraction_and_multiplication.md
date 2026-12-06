@@ -58,7 +58,7 @@ Treat signs as rotations by thirds: `+` = 0, `|` = 1, `−` = 2, added mod 3, an
 ```
 
 - positive × positive is completely normal
-- associative and commutative, `+1` is the identity, and you can always divide by anything nonzero
+- associative and commutative, `+1` is the identity, and you can always divide by anything nonzero (see [reciprocals_and_fractions](reciprocals_and_fractions.md))
 - **it distributes over pleccative addition**: `x(y + z) = xy + xz` (`mul_comb`). That's free, because multiplying is just "relabel the rays, then stretch", and both of those are symmetries of the addition.
 - the price: `(−)(−) = |`, so ordinary negative numbers don't multiply like negatives anymore. `(−3)(−4) = |12`.
 
@@ -77,4 +77,4 @@ Steiner (same → same, different → the third one) and the alternative quasigr
 
 ### what to target, if you make a new operation
 
-Since the original note asked: the properties that come for free with cyclic are associativity, commutativity, an identity, unique division, distributivity over pleccative addition, and the same size as ordinary multiplication. The one thing you give up is the ordinary sign rule for two negatives, and the theorem above says that's unavoidable if you want division.
+The properties that come for free with cyclic are associativity, commutativity, an identity, unique division, distributivity over pleccative addition, and the same size as ordinary multiplication. The one thing you give up is the ordinary sign rule for two negatives, and the theorem above says that's unavoidable if you want division.

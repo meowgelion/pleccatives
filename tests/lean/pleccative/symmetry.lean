@@ -123,5 +123,18 @@ def amul (x y : arms) : arms := of (sign.absorb x.sgn y.sgn) (x.mag * y.mag)
 theorem absorbing_not_distrib : amul (plec 1) (plus 1 ⊙ minus 1) ≠ amul (plec 1) (plus 1) ⊙ amul (plec 1) (minus 1) := by
   decide
 
+/-- with the cyclic product |1 has a reciprocal, −1 -/
+example : mul (plec 1) (minus 1) = plus 1 := by decide
+
+/-- **the absorbing product has no reciprocals for pleccatives**: whatever you
+    multiply |n by, you never get +1 -/
+theorem absorbing_no_recip (n : Nat) (y : arms) : amul (plec n) y ≠ plus 1 := by
+  intro h
+  unfold amul at h
+  rw [of_eq_of] at h
+  cases n with
+  | zero => simp [of, mag] at h
+  | succ k => cases y <;> simp_all [of, sgn, sign.absorb]
+
 end arms
 end pleccative

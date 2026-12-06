@@ -52,6 +52,8 @@ cd pari && python3 run.py models.gp      # without it (cypari2)
 
 the mathlib add-on has its own pair: [`tests/gap/real_addons.g`](../../tests/gap/real_addons.g) and [`tests/pari/real_addons.gp`](../../tests/pari/real_addons.gp) (see [real_sizes_and_the_axiom_list](../algebra/real_sizes_and_the_axiom_list.md)).
 
+reciprocals, fractions, powers and roots are checked by [`tests/gap/powers.g`](../../tests/gap/powers.g) and [`tests/pari/powers.gp`](../../tests/pari/powers.gp). both send `s·a` to `a·ωᵏ` in the number field ℚ(ω), so products and inverses are the field's own, and roots come from factoring `xⁿ − y` there (gap's `RootsOfUPol`, pari's `nfroots`). see [exponents_and_roots](../algebra/exponents_and_roots.md).
+
 ### the bit-width rule, explained
 
 `n` divides `2ᵇ − 1` exactly when 2 "comes back to 1" mod n within b steps. that's when the multiplicative order of 2 mod n divides b. the orders:

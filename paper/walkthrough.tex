@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-This is a walkthrough of what can and can't be done with a third sign, written so each step rests on the ones before it. We start from the bare definition, prove exactly where ordinary addition breaks, show that no associative repair keeps the pleccative cancellation rule, and build the structures that do work: hyperaddition on piles, a single axiom list (the \emph{pleccative hyperfield}) with three verified examples, and tropical pleccatives, which keep both cancellers. We finish with polynomials over $K$, where random bracketings land, and calculus on the arms. Sizes are real numbers throughout. Every result carries the name of the Lean~4 declaration that proves it: names starting \texttt{pleccative\_real} are in the Mathlib add-on (real sizes), the others are in the core package (whole-number sizes). A script checks that every name cited here exists.
+This is a walkthrough of what can and can't be done with a third sign, written so each step rests on the ones before it. We start from the bare definition, prove exactly where ordinary addition breaks, show that no associative repair keeps the pleccative cancellation rule, see what the cyclic product allows (reciprocals, fractions, roots, and why $\plec1$ has no cube root), and build the structures that do work: hyperaddition on piles, a single axiom list (the \emph{pleccative hyperfield}) with three verified examples, and tropical pleccatives, which keep both cancellers. We finish with polynomials over $K$, where random bracketings land, and calculus on the arms. Sizes are real numbers throughout. Every result carries the name of the Lean~4 declaration that proves it: names starting \texttt{pleccative\_real} are in the Mathlib add-on (real sizes), the others are in the core package (whole-number sizes). A script checks that every name cited here exists.
 \end{abstract}
 
 \tableofcontents
@@ -190,6 +190,26 @@ For multiplying signs, the tables that distribute over $\comb$ are exactly the L
 In the cyclic table the sign called ``$-$'' squares to $\pl$, not to $+$. A sign that squares to $1$ inside a cyclic group of order $3$ must be $1$ itself.
 \lean{minus\_collapses}
 
+\section{Dividing, powers and roots}
+
+With real sizes, the cyclic product $(s,a)\cdot(t,b) = (st, ab)$ can divide. Every nonzero $(s,a)$ has exactly one reciprocal, $(s^{-1}, a^{-1})$, so $1/\plec2 = -\tfrac12$ and $1/(-2) = \plec\tfrac12$. The product distributes over $\comb$, and that is all it takes for fractions to behave as in school: $a/b = c/d$ iff $ad = bc$, and $a/b \comb c/d = (ad \comb bc)/(bd)$.
+\lean{pleccative\_real.mul\_recip, pleccative\_real.recip\_unique, pleccative\_real.mul\_comb, pleccative\_real.frac\_eq, pleccative\_real.frac\_add}
+Under the absorbing product, where $\pl$ swallows every sign, a pleccative has no reciprocal at all.
+\lean{absorbing\_no\_recip}
+
+Powers are $(s,a)^n = (s^n, a^n)$, and every cube of a sign is $+$. So for $3 \nmid n$ the $n$-th power permutes the signs and every number has exactly one $n$-th root ($\sqrt{-4} = \plec2$, and no $\pm$ pair). For $3 \mid n$, a positive number has exactly three $n$-th roots, one on each ray, and a number on $\pl$ or $-$ has none.
+\lean{pleccative\_real.pow\_of, pleccative\_real.root\_unique, pleccative\_real.root\_exists, pleccative\_real.roots\_three, pleccative\_real.no\_root\_off\_pos}
+
+\begin{theorem}[No rational powers of $\plec1$]
+There is no $f\colon \mathbb{Q} \to \{+,-,\pl\}$ with $f(r+q) = f(r)f(q)$ and $f(1) = \pl$.
+\lean{pleccative\_real.no\_rational\_powers}
+\end{theorem}
+\begin{proof}
+$f(1) = f(\tfrac13)^3$, and every cube is $+$.
+\end{proof}
+Exponents whose denominator is prime to $3$ do work: the sign of $s^{p/q}$ is $s^{pq}$, because $q^2 \equiv 1 \pmod 3$.
+\lean{pleccative\_real.rational\_power\_sign}
+
 \section{One axiom list: the pleccative hyperfield}
 
 Ordinary addition can't be repaired (Theorem~\ref{thm:nogo}), but \emph{multivalued} addition can be associative. This is the axiom list.
@@ -336,12 +356,12 @@ So for pleccatives ($k = 3$) the running total's size is stationary at $\mathrm{
 
 \section{Calculus on the arms}
 
-An arms-valued function on $[a,b]$ is three functions $g_+, g_-, g_\pl \ge 0$ with at most one nonzero at each point. Riemann piles converge to the three ray integrals, so the integral is the ball of radius $\min(\int g_+, \int g_-, \int g_\pl)$ around their Balance.
+An arms-valued function on $[a,b]$ is three functions $g_+, g_-, g_{\pl} \ge 0$ with at most one nonzero at each point. Riemann piles converge to the three ray integrals, so the integral is the ball of radius $\min(\int g_+, \int g_-, \int g_{\pl})$ around their Balance.
 
 \begin{theorem}
 \begin{enumerate}[nosep]
 \item A hypersum is a single point iff one of its totals is $0$.
-\item If $g_+, g_-, g_\pl$ are continuous and $f$ never vanishes on $[a,b]$, then $f$ stays on one ray, so the integral ball has radius $0$.
+\item If $g_+, g_-, g_{\pl}$ are continuous and $f$ never vanishes on $[a,b]$, then $f$ stays on one ray, so the integral ball has radius $0$.
 \end{enumerate}
 \lean{pleccative\_real.single\_valued\_iff, pleccative\_real.one\_ray, pleccative\_real.radius\_zero}
 \end{theorem}

@@ -160,6 +160,13 @@ If $E(x\comb y)=E(x)E(y)$ in any monoid, then $E(\plec n)=E(-n)=E(+n)$ and $E(+n
 Squaring permutes the signs: the unique square roots of $-1$, $\plec1$ and $+1$ are $\plec1$, $-1$ and $+1$. The cube roots of $+1$ are exactly $+1,\plec1,-1$. \lean{square\_root, cube\_roots}
 \end{proposition}
 
+\begin{proposition}[Reciprocals, fractions, roots; real sizes]
+Every nonzero $(s,a)$ has the unique reciprocal $(s^{-1},a^{-1})$, and fractions satisfy $a/b=c/d\iff ad=bc$ and $a/b\comb c/d=(ad\comb bc)/(bd)$. \lean{mul\_recip, recip\_unique, frac\_eq, frac\_add}
+If $3\nmid n$, every number has exactly one $n$-th root. If $3\mid n$, a positive number has exactly three, one per ray, and every other nonzero number has none. \lean{root\_unique, root\_exists, roots\_three, no\_root\_off\_pos}
+No $f\colon\Q\to\{+,-,\pl\}$ satisfies $f(r+q)=f(r)f(q)$ and $f(1)=\pl$, since $f(1)=f(\tfrac13)^3=+$. \lean{no\_rational\_powers}
+Under the absorbing product a pleccative has no reciprocal. \lean{absorbing\_no\_recip}
+\end{proposition}
+
 \paragraph{The circulant model.} Let $p$ be the $3\times 3$ cyclic permutation matrix. Triples $a+bp+cp^2$ (a pile with cyclic multiplication) form the group ring $\Q[C_3]\cong \Q\times\Q(\omega)$ via $p\mapsto 1$ (\emph{mass}) and $p\mapsto\omega$ (\emph{plane}) \lean{to\_mat\_mul, mass\_mul, plane\_mul, mass\_plane\_inj}. Moreover
 \[\det(a+bp+cp^2)=a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)\]
 is multiplicative. \lean{det\_eq, det\_mul}

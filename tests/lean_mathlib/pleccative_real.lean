@@ -12,3 +12,4 @@ import pleccative_real.tropical
 import pleccative_real.poly_k
 import pleccative_real.bracketings
 import pleccative_real.calculus
+import pleccative_real.powers

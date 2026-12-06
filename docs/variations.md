@@ -55,7 +55,14 @@ no version can be associative with zero as identity and keep both `+1 + (−1) =
 | matrix exponential | `1.05566 + 0.70278p + 0.24156p²` | `2^(−1)` is its mirror, not 1/2 | [matrices](algebra/matrices.md) |
 | plane | `2^ω ≈ 0.5835 + 0.3994i` | the plane half of the matrix answer | [checking_the_compendium](checks/checking_the_compendium.md) |
 
-roots (cyclic): `√(−1) = |1`, `√(|1) = −1`, and the cube roots of `+1` are `+1, |1, −1` (lean).
+roots (cyclic): `√(−1) = |1`, `√(|1) = −1`, and the cube roots of `+1` are `+1, |1, −1` (lean). in general one n-th root when 3 ∤ n, and three or none when 3 | n (lean, mathlib).
+
+## reciprocals
+
+| version | `1/|2` | note | page |
+|---|---|---|---|
+| **cyclic** | `−½` (unique) | fractions add by cross-multiplying | [reciprocals_and_fractions](algebra/reciprocals_and_fractions.md) |
+| absorbing | none | `|n · y` is never `+1` (lean) | same |
 
 ## storage
 
